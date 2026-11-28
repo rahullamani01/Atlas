@@ -115,3 +115,22 @@ def test_study_scores_every_setting_on_one_trajectory(monkeypatch, tmp_path):
     plot = tmp_path / "plots" / "replay.png"
     study.plot_study(data, plot)
     assert plot.read_bytes().startswith(b"\x89PNG")
+
+
+def test_full_route_study_distinguishes_source_from_two_beam_baseline(monkeypatch):
+    scenario = replace(get_scenario("localization"), max_steps=24)
+    monkeypatch.setattr(study, "get_scenario", lambda name: scenario)
+    data = study.run_study([1], recording_beams=60)
+    trajectory, = data["trajectories"]
+    live = run_localization(scenario, seed=1, beams=60).metrics
+    assert data["recording_beams"] == 60 and data["beam_budget"] == 2
+    assert trajectory["reference_replay_rms"] == live["filter_rms"]
+    assert trajectory["reference_max_abs_difference"] == 0
+    rows = data["results"]
+    baseline = next(row for row in rows if (row["beam_selection"], row["likelihood_scale"])
+                    == ("scan_order", 0.2))
+    assert baseline["metrics"]["filter_rms"] != live["filter_rms"]
+    assert len(rows) == 6
+    for row in rows:
+        assert row["metrics"]["steps"] == trajectory["steps"] == 24
+        assert row["paired_rms_delta"] == row["metrics"]["filter_rms"] - baseline["metrics"]["filter_rms"]

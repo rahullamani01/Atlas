@@ -1,0 +1,649 @@
+{
+  "recording_beams": 60,
+  "scenario": {
+    "name": "localization",
+    "kind": "localization",
+    "world": "atlas.evaluation.scenarios.demo_world",
+    "prior_world": null,
+    "start": [
+      1.125,
+      1.125
+    ],
+    "goal": [
+      18.125,
+      18.125
+    ],
+    "goal_sequence": [],
+    "resolution": 0.25,
+    "inflation": 0.25,
+    "dt": 0.05,
+    "max_steps": 6000,
+    "controller": "pid",
+    "yaw_bias": 0.0,
+    "inject_step": null,
+    "inject_rect": null,
+    "kidnap_step": null,
+    "kidnap_pose": null,
+    "coverage_target": 0.95,
+    "lidar_sigma": 0.02,
+    "wheel_scale_left": 0.99,
+    "wheel_scale_right": 1.01,
+    "loop_closure": true,
+    "map_repair": true
+  },
+  "method": "replay",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "particles": 800,
+  "beam_budget": 2,
+  "reference": {
+    "beam_selection": "scan_order",
+    "likelihood_scale": 0.2
+  },
+  "trajectories": [
+    {
+      "seed": 0,
+      "steps": 1177,
+      "duration": 58.85,
+      "true_goal_distance": 0.06379115856565352,
+      "collisions": 0,
+      "reached": 1.0,
+      "live_filter_rms": 0.08429296908749666,
+      "reference_replay_rms": 0.08429296908749666,
+      "reference_max_abs_difference": 0.0
+    },
+    {
+      "seed": 1,
+      "steps": 1176,
+      "duration": 58.800000000000004,
+      "true_goal_distance": 0.07050764322630063,
+      "collisions": 0,
+      "reached": 1.0,
+      "live_filter_rms": 0.08419503046057362,
+      "reference_replay_rms": 0.08419503046057362,
+      "reference_max_abs_difference": 0.0
+    },
+    {
+      "seed": 2,
+      "steps": 1176,
+      "duration": 58.800000000000004,
+      "true_goal_distance": 0.06943215491439006,
+      "collisions": 0,
+      "reached": 1.0,
+      "live_filter_rms": 0.0849264118669605,
+      "reference_replay_rms": 0.0849264118669605,
+      "reference_max_abs_difference": 0.0
+    },
+    {
+      "seed": 3,
+      "steps": 1177,
+      "duration": 58.85,
+      "true_goal_distance": 0.0646444868422939,
+      "collisions": 0,
+      "reached": 1.0,
+      "live_filter_rms": 0.08419137071842703,
+      "reference_replay_rms": 0.08419137071842703,
+      "reference_max_abs_difference": 0.0
+    },
+    {
+      "seed": 4,
+      "steps": 1178,
+      "duration": 58.900000000000006,
+      "true_goal_distance": 0.06594598191494158,
+      "collisions": 0,
+      "reached": 1.0,
+      "live_filter_rms": 0.08458391802505856,
+      "reference_replay_rms": 0.08458391802505856,
+      "reference_max_abs_difference": 0.0
+    }
+  ],
+  "results": [
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 5.754318922362366,
+        "filter_max": 13.547484514506932,
+        "filter_heading_rms_deg": 39.22947374642625,
+        "steps": 1177
+      },
+      "paired_rms_delta": 0.0,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 7.33785109232295,
+        "filter_max": 16.47304369892709,
+        "filter_heading_rms_deg": 44.6906329241527,
+        "steps": 1177
+      },
+      "paired_rms_delta": 1.5835321699605842,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 9.32898067779635,
+        "filter_max": 20.472488564460264,
+        "filter_heading_rms_deg": 56.42201183454785,
+        "steps": 1177
+      },
+      "paired_rms_delta": 3.5746617554339846,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 7.997929116477755,
+        "filter_max": 17.299819234603113,
+        "filter_heading_rms_deg": 47.45929276875917,
+        "steps": 1177
+      },
+      "paired_rms_delta": 2.243610194115389,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 5.02434564827119,
+        "filter_max": 11.64886826444777,
+        "filter_heading_rms_deg": 34.47218883175634,
+        "steps": 1177
+      },
+      "paired_rms_delta": -0.7299732740911757,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "seed": 0,
+      "metrics": {
+        "filter_rms": 0.677521544252263,
+        "filter_max": 1.579518602002271,
+        "filter_heading_rms_deg": 5.602310819294187,
+        "steps": 1177
+      },
+      "paired_rms_delta": -5.076797378110102,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 7.292319308301894,
+        "filter_max": 16.454467156749907,
+        "filter_heading_rms_deg": 45.7245970381978,
+        "steps": 1176
+      },
+      "paired_rms_delta": 0.0,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 5.751282476220274,
+        "filter_max": 12.78348902364468,
+        "filter_heading_rms_deg": 36.16776703601817,
+        "steps": 1176
+      },
+      "paired_rms_delta": -1.5410368320816206,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 3.8191118559936257,
+        "filter_max": 8.948435589961832,
+        "filter_heading_rms_deg": 25.507635257182145,
+        "steps": 1176
+      },
+      "paired_rms_delta": -3.4732074523082686,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 7.5943059491869915,
+        "filter_max": 16.76517083945423,
+        "filter_heading_rms_deg": 45.417607390781676,
+        "steps": 1176
+      },
+      "paired_rms_delta": 0.3019866408850973,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 1.1789521522702668,
+        "filter_max": 3.198202338813286,
+        "filter_heading_rms_deg": 10.148301236914207,
+        "steps": 1176
+      },
+      "paired_rms_delta": -6.113367156031627,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "seed": 1,
+      "metrics": {
+        "filter_rms": 0.6927523578643362,
+        "filter_max": 1.731886595352845,
+        "filter_heading_rms_deg": 6.131603108683215,
+        "steps": 1176
+      },
+      "paired_rms_delta": -6.599566950437558,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 6.056532918525438,
+        "filter_max": 14.177453343741067,
+        "filter_heading_rms_deg": 40.479159070155845,
+        "steps": 1176
+      },
+      "paired_rms_delta": 0.0,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 5.361380127615113,
+        "filter_max": 11.974524096980996,
+        "filter_heading_rms_deg": 33.95911949547561,
+        "steps": 1176
+      },
+      "paired_rms_delta": -0.695152790910325,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 4.399857354962919,
+        "filter_max": 10.16760804978373,
+        "filter_heading_rms_deg": 28.694028935136625,
+        "steps": 1176
+      },
+      "paired_rms_delta": -1.6566755635625183,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 7.699663747072608,
+        "filter_max": 16.954335841889147,
+        "filter_heading_rms_deg": 45.72319374421292,
+        "steps": 1176
+      },
+      "paired_rms_delta": 1.6431308285471706,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 2.506657956389867,
+        "filter_max": 6.290008118729277,
+        "filter_heading_rms_deg": 19.400302013275716,
+        "steps": 1176
+      },
+      "paired_rms_delta": -3.5498749621355707,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "seed": 2,
+      "metrics": {
+        "filter_rms": 0.7348030479710359,
+        "filter_max": 1.7482145462967322,
+        "filter_heading_rms_deg": 5.804098851702938,
+        "steps": 1176
+      },
+      "paired_rms_delta": -5.321729870554401,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 6.683855752261491,
+        "filter_max": 15.239569738822826,
+        "filter_heading_rms_deg": 42.80075326858725,
+        "steps": 1177
+      },
+      "paired_rms_delta": 0.0,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 5.89094198902656,
+        "filter_max": 13.08858950757334,
+        "filter_heading_rms_deg": 36.884982387862976,
+        "steps": 1177
+      },
+      "paired_rms_delta": -0.7929137632349308,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 6.037612489049821,
+        "filter_max": 13.372947010853828,
+        "filter_heading_rms_deg": 37.48296619512973,
+        "steps": 1177
+      },
+      "paired_rms_delta": -0.6462432632116695,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 7.812749327708806,
+        "filter_max": 16.85334032904296,
+        "filter_heading_rms_deg": 46.10493896595769,
+        "steps": 1177
+      },
+      "paired_rms_delta": 1.1288935754473153,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 2.2440025250601505,
+        "filter_max": 5.702038737006497,
+        "filter_heading_rms_deg": 17.772712992671416,
+        "steps": 1177
+      },
+      "paired_rms_delta": -4.43985322720134,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "seed": 3,
+      "metrics": {
+        "filter_rms": 0.2768090670438143,
+        "filter_max": 0.49276193699291004,
+        "filter_heading_rms_deg": 1.7314417181101391,
+        "steps": 1177
+      },
+      "paired_rms_delta": -6.407046685217677,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 6.029622208415673,
+        "filter_max": 14.061839140934246,
+        "filter_heading_rms_deg": 40.651356483455565,
+        "steps": 1178
+      },
+      "paired_rms_delta": 0.0,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 6.5592263257377645,
+        "filter_max": 14.764676939049737,
+        "filter_heading_rms_deg": 40.30430433661571,
+        "steps": 1178
+      },
+      "paired_rms_delta": 0.5296041173220916,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 5.596913722425793,
+        "filter_max": 12.311505988705651,
+        "filter_heading_rms_deg": 34.350839115893514,
+        "steps": 1178
+      },
+      "paired_rms_delta": -0.4327084859898802,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 7.352541990268487,
+        "filter_max": 16.527785432230875,
+        "filter_heading_rms_deg": 44.53435203388254,
+        "steps": 1178
+      },
+      "paired_rms_delta": 1.3229197818528142,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 0.28160166100439915,
+        "filter_max": 0.48931044470052093,
+        "filter_heading_rms_deg": 1.9772560314360017,
+        "steps": 1178
+      },
+      "paired_rms_delta": -5.748020547411274,
+      "replay_matches_live": false
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "seed": 4,
+      "metrics": {
+        "filter_rms": 0.27242251189283845,
+        "filter_max": 0.500450514003534,
+        "filter_heading_rms_deg": 1.5672118169224396,
+        "steps": 1178
+      },
+      "paired_rms_delta": -5.757199696522835,
+      "replay_matches_live": false
+    }
+  ],
+  "summary": [
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.2,
+      "filter_rms": {
+        "count": 5,
+        "mean": 6.363329821973372,
+        "std": 0.6209141898951533,
+        "minimum": 5.754318922362366,
+        "maximum": 7.292319308301894
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 41.77706792136455,
+        "std": 2.553083798371556,
+        "minimum": 39.22947374642625,
+        "maximum": 45.7245970381978
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 0.8,
+      "filter_rms": {
+        "count": 5,
+        "mean": 6.180136402184532,
+        "std": 0.7781265015191013,
+        "minimum": 5.361380127615113,
+        "maximum": 7.33785109232295
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 38.40136123602503,
+        "std": 4.189212048646709,
+        "minimum": 33.95911949547561,
+        "maximum": 44.6906329241527
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": -0.18319341978884013,
+        "std": 1.2356172208237557,
+        "minimum": -1.5410368320816206,
+        "maximum": 1.5835321699605842
+      }
+    },
+    {
+      "beam_selection": "scan_order",
+      "likelihood_scale": 6.0,
+      "filter_rms": {
+        "count": 5,
+        "mean": 5.836495220045702,
+        "std": 2.146454408753941,
+        "minimum": 3.8191118559936257,
+        "maximum": 9.32898067779635
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 36.49149626757797,
+        "std": 12.085493121090568,
+        "minimum": 25.507635257182145,
+        "maximum": 56.42201183454785
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": -0.5268346019276704,
+        "std": 2.58858282152561,
+        "minimum": -3.4732074523082686,
+        "maximum": 3.5746617554339846
+      }
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.2,
+      "filter_rms": {
+        "count": 5,
+        "mean": 7.6914380261429285,
+        "std": 0.24135349921444865,
+        "minimum": 7.352541990268487,
+        "maximum": 7.997929116477755
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 45.847876980718794,
+        "std": 1.0710704133776832,
+        "minimum": 44.53435203388254,
+        "maximum": 47.45929276875917
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": 1.3281082041695573,
+        "std": 0.7123942023425229,
+        "minimum": 0.3019866408850973,
+        "maximum": 2.243610194115389
+      }
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 0.8,
+      "filter_rms": {
+        "count": 5,
+        "mean": 2.247111988599175,
+        "std": 1.7877777310395049,
+        "minimum": 0.28160166100439915,
+        "maximum": 5.02434564827119
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 16.754152221210738,
+        "std": 12.08265620972836,
+        "minimum": 1.9772560314360017,
+        "maximum": 34.47218883175634
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": -4.116217833374198,
+        "std": 2.1531094866346283,
+        "minimum": -6.113367156031627,
+        "maximum": -0.7299732740911757
+      }
+    },
+    {
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "filter_rms": {
+        "count": 5,
+        "mean": 0.5308617058048576,
+        "std": 0.234863429833993,
+        "minimum": 0.27242251189283845,
+        "maximum": 0.7348030479710359
+      },
+      "filter_heading_rms_deg": {
+        "count": 5,
+        "mean": 4.167333262942584,
+        "std": 2.3070932663694403,
+        "minimum": 1.5672118169224396,
+        "maximum": 6.131603108683215
+      },
+      "paired_rms_delta": {
+        "count": 5,
+        "mean": -5.832468116168515,
+        "std": 0.6625968435697145,
+        "minimum": -6.599566950437558,
+        "maximum": -5.076797378110102
+      }
+    }
+  ]
+}

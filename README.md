@@ -26,6 +26,13 @@ project in Python (motion model, planning, control, sensing, localization).
 | 16 | Two-return localization: scan order vs widest angular separation | complete |
 | 17 | Two-return likelihood weighting and true arrival distance | complete |
 | 18 | Replay-controlled comparison of filter settings | complete |
+| 19 | Two-return localization on complete route recordings | complete |
+
+On five complete drives recorded with 60 returns, the widest pair at scale
+6.0 had the lowest mean position RMS among the six two-return settings:
+**0.531 m**, compared with **6.363 m** for scan order at scale 0.2.
+The 60-return filter that actually steered the robot scored **0.084 m**.
+[Phase 19 measurements and reproduction commands](docs/roadmap.md#phase-19--full-route-replay).
 
 Phase 17 tested whether giving two LiDAR returns more weight could recover
 navigation. With the widest pair, increasing the likelihood scale from 0.2
