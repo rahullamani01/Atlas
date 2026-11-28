@@ -496,6 +496,45 @@ python scripts/replay_localization_study.py run --seeds 0 1 2 3 4 --output exper
 MPLBACKEND=Agg python scripts/replay_localization_study.py plot experiments/studies/replay_localization.json --output experiments/plots/replay_localization.png
 ```
 
+### Phase 19 — Full-route replay
+
+Does the two-return ranking hold on recordings that include the rest of the
+route? Phase 19 repeats Phase 18 with one change: the recording filter scores
+60 returns rather than two. It uses scan order at scale 0.2, 800 particles,
+seeds 0–4 and the same wheel calibration and sensor noise. All five source
+drives reported arrival without collision in 58.80–58.90 s; their true final
+goal distances were 0.064–0.071 m (tolerance 0.10 m). Each source position RMS
+matched Phase 15. Replaying the 60-return source reproduced its live position
+RMS, maximum position error and heading RMS exactly on every seed.
+
+Each two-return setting consumed all 1,176–1,178 steps of its seed's recording.
+The paired difference is relative to **two-return scan order at scale 0.2** on
+the same recording. Position statistics are means ± sample SD over seeds.
+
+| Selector | Scale | Position RMS (m) | Mean heading RMS (°) | Paired position RMS difference (m) |
+|---|---:|---:|---:|---:|
+| Scan order | 0.2 | 6.363 ± 0.621 | 41.78 | reference |
+| Scan order | 0.8 | 6.180 ± 0.778 | 38.40 | −0.183 ± 1.236 |
+| Scan order | 6.0 | 5.837 ± 2.147 | 36.49 | −0.527 ± 2.589 |
+| Widest pair | 0.2 | 7.691 ± 0.241 | 45.85 | +1.328 ± 0.712 |
+| Widest pair | 0.8 | 2.247 ± 1.788 | 16.75 | −4.116 ± 2.153 |
+| Widest pair | 6.0 | 0.531 ± 0.235 | 4.17 | −5.832 ± 0.663 |
+
+The widest pair at 6.0 still had the lowest mean error, but its per-seed RMS
+ranged from 0.272 to 0.735 m, versus a 60-return source mean of 0.084 m.
+At 0.2, widest pair had **higher** mean error than scan order, reversing the
+ordering on Phase 18's short recordings. Both the driven path and its length
+changed between phases, so this comparison cannot attribute the difference
+to elapsed time alone. Only the source steered; none of the 30 offline scores
+is evidence of two-return arrival.
+
+[Per-seed scores and source outcomes](../experiments/studies/full_route_replay.json):
+
+```bash
+python scripts/full_route_replay_study.py run --seeds 0 1 2 3 4 --output experiments/studies/full_route_replay.json
+MPLBACKEND=Agg python scripts/full_route_replay_study.py plot experiments/studies/full_route_replay.json --output experiments/plots/full_route_replay.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
