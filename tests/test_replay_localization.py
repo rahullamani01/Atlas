@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+import math
 
 from atlas.evaluation import (
     get_scenario,
@@ -41,6 +42,22 @@ def test_record_matches_the_existing_localization_runner():
         scenario, seed=1, beams=2, likelihood_scale=0.8,
     ).metrics
     assert record.live_metrics == live
+
+
+def test_replay_split_scores_one_continuous_filter():
+    scenario = replace(get_scenario("localization"), max_steps=24)
+    record = record_localization_drive(scenario, seed=2, beams=2)
+    split = 7
+    metrics = replay_localization(scenario, record, beams=2, split_after_steps=split).metrics
+    prefix = replace(record, wheel_left=record.wheel_left[:split], wheel_right=record.wheel_right[:split],
+                     ranges=record.ranges[:split], true_poses=record.true_poses[:split])
+    assert metrics["prefix_rms"] == replay_localization(scenario, prefix, beams=2).metrics["filter_rms"]
+    assert metrics["filter_rms"] == record.live_metrics["filter_rms"]
+    assert math.isclose(24 * metrics["filter_rms"] ** 2,
+                        split * metrics["prefix_rms"] ** 2 + (24 - split) * metrics["remainder_rms"] ** 2)
+    for invalid in (0, 24, 25, 1.5):
+        with pytest.raises(ValueError, match="two nonempty windows"):
+            replay_localization(scenario, record, beams=2, split_after_steps=invalid)
 
 
 def test_replay_changes_only_the_filter_metrics():
