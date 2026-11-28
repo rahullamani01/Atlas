@@ -1,0 +1,214 @@
+{
+  "scenario": {
+    "name": "localization",
+    "kind": "localization",
+    "world": "atlas.evaluation.scenarios.demo_world",
+    "prior_world": null,
+    "start": [
+      1.125,
+      1.125
+    ],
+    "goal": [
+      18.125,
+      18.125
+    ],
+    "goal_sequence": [],
+    "resolution": 0.25,
+    "inflation": 0.25,
+    "dt": 0.05,
+    "max_steps": 6000,
+    "controller": "pid",
+    "yaw_bias": 0.0,
+    "inject_step": null,
+    "inject_rect": null,
+    "kidnap_step": null,
+    "kidnap_pose": null,
+    "coverage_target": 0.95,
+    "lidar_sigma": 0.02,
+    "wheel_scale_left": 0.99,
+    "wheel_scale_right": 1.01,
+    "loop_closure": true,
+    "map_repair": true
+  },
+  "particles": 800,
+  "recording_selector": "scan_order",
+  "recording_scale": 0.2,
+  "replay_selector": "widest_pair",
+  "replay_scale": 6.0,
+  "replay_beams": 2,
+  "prefix_steps": 380,
+  "prefix_seconds": 19.0,
+  "results": [
+    {
+      "seed": 0,
+      "two_return_source": {
+        "recording_beams": 2,
+        "collisions": 1,
+        "reported_arrival": false,
+        "duration": 20.1,
+        "true_goal_distance": 15.401309932724368,
+        "filter_rms": 0.14205564232262624,
+        "filter_max": 0.3026387570761113,
+        "filter_heading_rms_deg": 2.4361276069630966,
+        "steps": 402,
+        "prefix_rms": 0.131390345061856,
+        "remainder_rms": 0.2656194443379639
+      },
+      "sixty_return_source": {
+        "recording_beams": 60,
+        "collisions": 0,
+        "reported_arrival": true,
+        "duration": 58.85,
+        "true_goal_distance": 0.06379115856565352,
+        "filter_rms": 0.677521544252263,
+        "filter_max": 1.579518602002271,
+        "filter_heading_rms_deg": 5.602310819294187,
+        "steps": 1177,
+        "prefix_rms": 0.07734365311353407,
+        "remainder_rms": 0.821611737996321
+      },
+      "prefix_delta_60_minus_2": -0.05404669194832194,
+      "later_minus_early_60": 0.744268084882787
+    },
+    {
+      "seed": 1,
+      "two_return_source": {
+        "recording_beams": 2,
+        "collisions": 1,
+        "reported_arrival": false,
+        "duration": 19.400000000000002,
+        "true_goal_distance": 15.525860924690193,
+        "filter_rms": 0.11339868864452161,
+        "filter_max": 0.20570179777253503,
+        "filter_heading_rms_deg": 2.0695828940222305,
+        "steps": 388,
+        "prefix_rms": 0.11088194074645392,
+        "remainder_rms": 0.19917582235215278
+      },
+      "sixty_return_source": {
+        "recording_beams": 60,
+        "collisions": 0,
+        "reported_arrival": true,
+        "duration": 58.800000000000004,
+        "true_goal_distance": 0.07050764322630063,
+        "filter_rms": 0.6927523578643362,
+        "filter_max": 1.731886595352845,
+        "filter_heading_rms_deg": 6.131603108683215,
+        "steps": 1176,
+        "prefix_rms": 0.07534922767023612,
+        "remainder_rms": 0.8404143233441586
+      },
+      "prefix_delta_60_minus_2": -0.0355327130762178,
+      "later_minus_early_60": 0.7650650956739224
+    },
+    {
+      "seed": 2,
+      "two_return_source": {
+        "recording_beams": 2,
+        "collisions": 1,
+        "reported_arrival": false,
+        "duration": 21.950000000000003,
+        "true_goal_distance": 14.907474972541626,
+        "filter_rms": 0.07683425485459341,
+        "filter_max": 0.167798675626729,
+        "filter_heading_rms_deg": 1.9671436632105843,
+        "steps": 439,
+        "prefix_rms": 0.0698644465263813,
+        "remainder_rms": 0.11175352389403341
+      },
+      "sixty_return_source": {
+        "recording_beams": 60,
+        "collisions": 0,
+        "reported_arrival": true,
+        "duration": 58.800000000000004,
+        "true_goal_distance": 0.06943215491439006,
+        "filter_rms": 0.7348030479710359,
+        "filter_max": 1.7482145462967322,
+        "filter_heading_rms_deg": 5.804098851702938,
+        "steps": 1176,
+        "prefix_rms": 0.0743331237837217,
+        "remainder_rms": 0.8916590837741795
+      },
+      "prefix_delta_60_minus_2": 0.004468677257340403,
+      "later_minus_early_60": 0.8173259599904578
+    },
+    {
+      "seed": 3,
+      "two_return_source": {
+        "recording_beams": 2,
+        "collisions": 1,
+        "reported_arrival": false,
+        "duration": 20.5,
+        "true_goal_distance": 15.329077946702562,
+        "filter_rms": 0.10224657772506181,
+        "filter_max": 0.26108020470973414,
+        "filter_heading_rms_deg": 2.362353200748399,
+        "steps": 410,
+        "prefix_rms": 0.0865020111261887,
+        "remainder_rms": 0.21930963470149611
+      },
+      "sixty_return_source": {
+        "recording_beams": 60,
+        "collisions": 0,
+        "reported_arrival": true,
+        "duration": 58.85,
+        "true_goal_distance": 0.0646444868422939,
+        "filter_rms": 0.2768090670438143,
+        "filter_max": 0.49276193699291004,
+        "filter_heading_rms_deg": 1.7314417181101391,
+        "steps": 1177,
+        "prefix_rms": 0.09218495694431038,
+        "remainder_rms": 0.33030975036892835
+      },
+      "prefix_delta_60_minus_2": 0.005682945818121676,
+      "later_minus_early_60": 0.23812479342461795
+    },
+    {
+      "seed": 4,
+      "two_return_source": {
+        "recording_beams": 2,
+        "collisions": 1,
+        "reported_arrival": false,
+        "duration": 20.200000000000003,
+        "true_goal_distance": 15.380348318236944,
+        "filter_rms": 0.11106394378501308,
+        "filter_max": 0.2574798182342313,
+        "filter_heading_rms_deg": 2.3631914248713852,
+        "steps": 404,
+        "prefix_rms": 0.09932429940488646,
+        "remainder_rms": 0.22680759009615023
+      },
+      "sixty_return_source": {
+        "recording_beams": 60,
+        "collisions": 0,
+        "reported_arrival": true,
+        "duration": 58.900000000000006,
+        "true_goal_distance": 0.06594598191494158,
+        "filter_rms": 0.27242251189283845,
+        "filter_max": 0.500450514003534,
+        "filter_heading_rms_deg": 1.5672118169224396,
+        "steps": 1178,
+        "prefix_rms": 0.07910503034341182,
+        "remainder_rms": 0.32645707924041206
+      },
+      "prefix_delta_60_minus_2": -0.020219269061474643,
+      "later_minus_early_60": 0.24735204889700024
+    }
+  ],
+  "summary": {
+    "prefix_delta_60_minus_2": {
+      "count": 5,
+      "mean": -0.019929410202110462,
+      "std": 0.025781754425736762,
+      "minimum": -0.05404669194832194,
+      "maximum": 0.005682945818121676
+    },
+    "later_minus_early_60": {
+      "count": 5,
+      "mean": 0.5624271965737571,
+      "std": 0.2930639877978638,
+      "minimum": 0.23812479342461795,
+      "maximum": 0.8173259599904578
+    }
+  }
+}

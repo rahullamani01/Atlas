@@ -541,11 +541,16 @@ def replay_localization(
     *,
     beam_selection: str = "scan_order",
     likelihood_scale: float = LIKELIHOOD_SCALE,
+    split_after_steps: int | None = None,
 ) -> ScenarioResult:
-    """Score a filter setting on a recorded drive without changing its motion."""
+    """Optionally score position RMS before and after a split in one continuous replay."""
     steps = int(record.wheel_left.size)
     if steps == 0:
         raise ValueError("recording has no steps")
+    if split_after_steps is not None and not (
+        type(split_after_steps) is int and 0 < split_after_steps < steps
+    ):
+        raise ValueError("split_after_steps must leave two nonempty windows")
     if (
         record.wheel_right.size != steps
         or record.ranges.shape[0] != steps
@@ -607,7 +612,11 @@ def replay_localization(
         filter_heading_rms_deg=math.degrees(rms(heading_errors)),
         steps=steps,
     )
-    return ScenarioResult(scenario.name, record.seed, metrics.as_dict())
+    values = metrics.as_dict()
+    if split_after_steps is not None:
+        values["prefix_rms"] = rms(filter_errors[:split_after_steps])
+        values["remainder_rms"] = rms(filter_errors[split_after_steps:])
+    return ScenarioResult(scenario.name, record.seed, values)
 
 
 def run_recovery(scenario: Scenario, seed: int = 0) -> ScenarioResult:
