@@ -22,7 +22,7 @@ CONFIGURATIONS = (
 MATCH_TOLERANCE = 1e-12
 
 
-def run_study(seeds: list[int]) -> dict:
+def run_study(seeds: list[int], *, recording_beams: int = 2) -> dict:
     if not seeds or min(seeds) < 0 or len(set(seeds)) != len(seeds):
         raise ValueError("provide distinct, non-negative seeds")
 
@@ -34,15 +34,15 @@ def run_study(seeds: list[int]) -> dict:
     results, trajectories = [], []
     for seed in seeds:
         record = record_localization_drive(
-            scenario, seed, particles, budget,
+            scenario, seed, particles, recording_beams,
             beam_selection=REFERENCE[0], likelihood_scale=REFERENCE[1],
         )
-        reference = replay_localization(
-            scenario, record, particles, budget,
+        source = replay_localization(
+            scenario, record, particles, recording_beams,
             beam_selection=REFERENCE[0], likelihood_scale=REFERENCE[1],
         ).metrics
         replay_delta = max(
-            abs(reference[key] - record.live_metrics[key])
+            abs(source[key] - record.live_metrics[key])
             for key in ("filter_rms", "filter_max", "filter_heading_rms_deg")
         )
         trajectories.append({
@@ -53,12 +53,19 @@ def run_study(seeds: list[int]) -> dict:
             "collisions": record.collisions,
             "reached": 1.0 if record.reached else 0.0,
             "live_filter_rms": record.live_metrics["filter_rms"],
-            "reference_replay_rms": reference["filter_rms"],
+            "reference_replay_rms": source["filter_rms"],
             "reference_max_abs_difference": replay_delta,
         })
 
+        reference = source
+        if recording_beams != budget:
+            reference = replay_localization(
+                scenario, record, particles, budget,
+                beam_selection=REFERENCE[0], likelihood_scale=REFERENCE[1],
+            ).metrics
+
         for policy, scale in CONFIGURATIONS:
-            metrics = replay_localization(
+            metrics = reference if (policy, scale) == REFERENCE else replay_localization(
                 scenario, record, particles, budget,
                 beam_selection=policy, likelihood_scale=scale,
             ).metrics
@@ -70,6 +77,7 @@ def run_study(seeds: list[int]) -> dict:
                 "paired_rms_delta": metrics["filter_rms"] - reference["filter_rms"],
                 "replay_matches_live": bool(
                     (policy, scale) == REFERENCE
+                    and recording_beams == budget
                     and replay_delta <= MATCH_TOLERANCE
                 ),
             })
@@ -96,6 +104,7 @@ def run_study(seeds: list[int]) -> dict:
         })
 
     return {
+        **({"recording_beams": recording_beams} if recording_beams != budget else {}),
         "scenario": config,
         "method": "replay",
         "seeds": seeds,
