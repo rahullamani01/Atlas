@@ -535,6 +535,38 @@ python scripts/full_route_replay_study.py run --seeds 0 1 2 3 4 --output experim
 MPLBACKEND=Agg python scripts/full_route_replay_study.py plot experiments/studies/full_route_replay.json --output experiments/plots/full_route_replay.png
 ```
 
+### Phase 20 — Early and later replay error
+
+Phase 19's widest-pair filter scored 0.531 m over complete drives, versus
+0.109 m on Phase 18's shorter drives. Was that gap already present early?
+For seeds 0–4, regenerate both source drives (scan order, scale 0.2, budgets
+2 and 60) and replay the same 800-particle widest-pair filter at scale 6.0.
+Use the first 19 s because even the shortest recording lasts 19.4 s. The first
+380 post-update position errors form the early window; step 381 through the
+last update forms the later window. The filter continues across the split.
+All ten whole-drive replay metric dictionaries (before adding window scores)
+exactly matched the corresponding Phase 18 and 19 results.
+
+| Recording source | Source outcome | First 19 s RMS (m) | Later RMS (m) | Later duration (s) | Whole-drive RMS (m) |
+|---|---|---:|---:|---:|---:|
+| 2 returns | 5 collisions | 0.100 | 0.205 | 0.40–2.95 | 0.109 |
+| 60 returns | 5 arrivals, no collisions | 0.080 | 0.642 | 39.80–39.90 | 0.531 |
+
+Values are means of per-seed RMS. During the matched first 19 s, the complete
+route's error was slightly lower on average (paired difference −0.020 ± 0.026 m,
+sample SD). On that route the later window exceeded its own early window on
+all five seeds (+0.562 ± 0.293 m; range +0.238 to +0.817 m). Thus the larger
+whole-drive error emerged later. Elapsed time, position on the route and scan
+geometry change together; this study does not identify which causes the rise.
+The replayed filter did not steer either drive.
+
+[Per-seed windows, paired differences and source outcomes](../experiments/studies/replay_horizon.json):
+
+```bash
+python scripts/replay_horizon_study.py run --seeds 0 1 2 3 4 --output experiments/studies/replay_horizon.json
+MPLBACKEND=Agg python scripts/replay_horizon_study.py plot experiments/studies/replay_horizon.json --output experiments/plots/replay_horizon.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |

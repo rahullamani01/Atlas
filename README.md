@@ -27,6 +27,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 17 | Two-return likelihood weighting and true arrival distance | complete |
 | 18 | Replay-controlled comparison of filter settings | complete |
 | 19 | Two-return localization on complete route recordings | complete |
+| 20 | Early and later localization error on the same replay | complete |
+
+On the complete route, the widest-pair filter averaged **0.080 m** position
+RMS over the first 19 seconds and **0.642 m** over the remaining 40 seconds.
+Later error exceeded early error on all five seeds.
+[Phase 20 measurements and reproduction commands](docs/roadmap.md#phase-20--early-and-later-replay-error).
 
 On five complete drives recorded with 60 returns, the widest pair at scale
 6.0 had the lowest mean position RMS among the six two-return settings:

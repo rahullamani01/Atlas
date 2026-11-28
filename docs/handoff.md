@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
 **Date:** 29 November 2026
-**Latest work:** Phase 19 — [full-route replay](roadmap.md#phase-19--full-route-replay)
-**Verification:** 328 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 327 passed.
+**Latest work:** Phase 20 — [early and later replay error](roadmap.md#phase-20--early-and-later-replay-error)
+**Verification:** 329 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 328 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -32,6 +32,7 @@ pre-phase baseline 327 passed.
 | 17 | Paired two-return likelihood scales and true goal distance | complete |
 | 18 | Replay-controlled comparison of filter settings | complete |
 | 19 | Two-return filters replayed on five completed 60-return drives | complete |
+| 20 | Matched 19-second prefixes and continuous later-window scoring | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).
