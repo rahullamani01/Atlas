@@ -567,6 +567,36 @@ python scripts/replay_horizon_study.py run --seeds 0 1 2 3 4 --output experiment
 MPLBACKEND=Agg python scripts/replay_horizon_study.py plot experiments/studies/replay_horizon.json --output experiments/plots/replay_horizon.png
 ```
 
+### Phase 21 — Wheel calibration on fixed recordings
+
+How much of Phase 20's later error persists with accurate wheel calibration?
+For each seed (0–4), the 60-return filter drove the route once using wheel
+scales 0.99/1.01. Two offline filters consumed the same wheel commands and
+LiDAR scans, with the same seed, 800 particles, widest-pair selection and
+likelihood scale 6.0. Only the left/right scales used to interpret the commands
+changed. Each filter ran continuously across the 19 s boundary (step 380).
+All five biased replays exactly reproduced Phase 20's full-route metrics.
+
+| Replay wheel scales (left/right) | First 19 s RMS (m) | Later RMS (m) | Whole-drive RMS (m) | Later minus early (m) |
+|---|---:|---:|---:|---:|
+| 0.99 / 1.01 | 0.080 | 0.642 | 0.531 | +0.562 |
+| 1.00 / 1.00 | 0.061 | 0.090 | 0.083 | +0.029 |
+
+Values are means of per-seed position RMS or differences. Calibration reduced
+later RMS on every seed: paired change −0.552 ± 0.265 m (sample SD).
+The late-minus-early rise shrank by 0.533 m on average. Later error still
+exceeded early error on three calibrated replays. These results identify a
+contribution from the simulated wheel mismatch on this route; they do not
+establish the cause of the residual error. The calibrated condition assumes
+the correct scales are known and was never used to steer the robot.
+
+[Per-seed results and source outcomes](../experiments/studies/replay_calibration.json):
+
+```bash
+python scripts/replay_calibration_study.py run --seeds 0 1 2 3 4 --output experiments/studies/replay_calibration.json
+MPLBACKEND=Agg python scripts/replay_calibration_study.py plot experiments/studies/replay_calibration.json --output experiments/plots/replay_calibration.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
