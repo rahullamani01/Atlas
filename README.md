@@ -28,6 +28,11 @@ project in Python (motion model, planning, control, sensing, localization).
 | 18 | Replay-controlled comparison of filter settings | complete |
 | 19 | Two-return localization on complete route recordings | complete |
 | 20 | Early and later localization error on the same replay | complete |
+| 21 | Effect of wheel calibration on late localization error | complete |
+
+On the same five full-route recordings, correcting the simulated wheel scales
+lowered mean position RMS after 19 seconds from **0.642 m to 0.090 m**.
+All five seeds improved. [Phase 21 results and reproduction commands](docs/roadmap.md#phase-21--wheel-calibration-on-fixed-recordings).
 
 On the complete route, the widest-pair filter averaged **0.080 m** position
 RMS over the first 19 seconds and **0.642 m** over the remaining 40 seconds.
