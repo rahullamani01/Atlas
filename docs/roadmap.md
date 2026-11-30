@@ -597,6 +597,36 @@ python scripts/replay_calibration_study.py run --seeds 0 1 2 3 4 --output experi
 MPLBACKEND=Agg python scripts/replay_calibration_study.py plot experiments/studies/replay_calibration.json --output experiments/plots/replay_calibration.png
 ```
 
+### Phase 22 — Closed-loop calibration
+
+Phase 21 corrected the wheel scales during replay. Does that correction also
+help when the estimate steers the robot? On the same localization route and
+seeds 0–4, run each wheel-scale condition from the start with 800 particles,
+the widest two valid returns per update, likelihood scale 6.0 and 0.02 m
+LiDAR range noise. A true finish requires zero collisions and a final
+simulator pose within 0.10 m of the last waypoint. The controller judges its
+own arrival from the estimated pose.
+
+| Left/right scales | Reported arrivals | Collision-free true finishes | Collisions | Mean duration (s) | Mean position RMS (m) |
+|---|---:|---:|---:|---:|---:|
+| 0.99 / 1.01 | 1/5 | 0/5 | 4 | 34.43 | 0.128 |
+| 1.00 / 1.00 | 5/5 | 5/5 | 0 | 58.92 | 0.076 |
+
+All five biased metric dictionaries reproduced Phase 17 exactly. Seed 0
+reported arrival 0.218 m from the goal; the other four collided. With exact
+scales all five reported arrivals were confirmed by truth (final distance
+0.031–0.061 m). Each filter drove its own path, so the RMS values cover
+different trajectories and stopping times. This tests known exact calibration
+on one simulated route; it does not estimate calibration from sensor data or
+establish how much residual bias the controller tolerates.
+
+[All ten drives and outcome counts](../experiments/studies/closed_loop_calibration.json):
+
+```bash
+python scripts/closed_loop_calibration_study.py run --seeds 0 1 2 3 4 --output experiments/studies/closed_loop_calibration.json
+MPLBACKEND=Agg python scripts/closed_loop_calibration_study.py plot experiments/studies/closed_loop_calibration.json --output experiments/plots/closed_loop_calibration.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
