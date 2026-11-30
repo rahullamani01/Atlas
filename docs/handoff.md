@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
-**Date:** 29 November 2026
-**Latest work:** Phase 21 — [wheel calibration on fixed recordings](roadmap.md#phase-21--wheel-calibration-on-fixed-recordings)
-**Verification:** 330 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 329 passed.
+**Date:** 30 November 2026
+**Latest work:** Phase 22 — [closed-loop calibration](roadmap.md#phase-22--closed-loop-calibration)
+**Verification:** 331 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 330 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -34,6 +34,7 @@ pre-phase baseline 329 passed.
 | 19 | Two-return filters replayed on five completed 60-return drives | complete |
 | 20 | Matched 19-second prefixes and continuous later-window scoring | complete |
 | 21 | Paired calibration comparison on five full-route recordings | complete |
+| 22 | True goal attainment with biased and calibrated two-return steering | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).

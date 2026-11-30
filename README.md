@@ -29,6 +29,11 @@ project in Python (motion model, planning, control, sensing, localization).
 | 19 | Two-return localization on complete route recordings | complete |
 | 20 | Early and later localization error on the same replay | complete |
 | 21 | Effect of wheel calibration on late localization error | complete |
+| 22 | Closed-loop navigation with calibrated two-return localization | complete |
+
+With exact wheel calibration, the two-return filter steered to within 0.10 m
+of the true goal without a collision on **5/5** seeds. With opposing 1% wheel
+bias it did so on **0/5**. [Phase 22 results and reproduction commands](docs/roadmap.md#phase-22--closed-loop-calibration).
 
 On the same five full-route recordings, correcting the simulated wheel scales
 lowered mean position RMS after 19 seconds from **0.642 m to 0.090 m**.
