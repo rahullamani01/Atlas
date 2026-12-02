@@ -7,11 +7,11 @@ from atlas.evaluation import get_scenario
 from atlas.evaluation.study_cli import run_or_plot
 
 
-def run_study(seeds: list[int]) -> dict:
+def run_study(seeds: list[int], *, percentages=(0.0, 0.25, 0.50, 0.75, 1.0)) -> dict:
     scenario = get_scenario("localization")
     conditions = []
     settings = {}
-    for percent in (0.0, 0.25, 0.50, 0.75, 1.0):
+    for percent in percentages:
         label = f"{percent:.2f}%"
         left, right = 1 - percent / 100, 1 + percent / 100
         conditions.append((label, replace(scenario, wheel_scale_left=left, wheel_scale_right=right)))
