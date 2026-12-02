@@ -627,6 +627,37 @@ python scripts/closed_loop_calibration_study.py run --seeds 0 1 2 3 4 --output e
 MPLBACKEND=Agg python scripts/closed_loop_calibration_study.py plot experiments/studies/closed_loop_calibration.json --output experiments/plots/closed_loop_calibration.png
 ```
 
+### Phase 23 — Residual wheel bias
+
+Between Phase 22's endpoints, how often does the robot still finish within
+the true goal tolerance? For each opposing per-wheel bias `b` (a fraction),
+use left/right odometry scales `1 − b` and `1 + b`. Keep the Phase 22 route,
+seeds 0–4, 800 particles, widest-pair selection and likelihood scale 6.0.
+Each estimate steers its own drive. A true finish requires zero collisions
+and a final true distance to the goal of at most 0.10 m.
+
+| Bias per wheel | Reported arrivals | True finishes | Collisions | Mean duration (s) | Mean position RMS (m) |
+|---:|---:|---:|---:|---:|---:|
+| 0% | 5/5 | 5/5 | 0 | 58.92 | 0.076 |
+| 0.25% | 4/5 | 4/5 | 1 | 52.98 | 0.097 |
+| 0.50% | 5/5 | 4/5 | 0 | 59.07 | 0.134 |
+| 0.75% | 4/5 | 3/5 | 1 | 52.96 | 0.150 |
+| 1% | 1/5 | 0/5 | 4 | 34.43 | 0.128 |
+
+All ten endpoint metric dictionaries matched Phase 22 exactly. The two
+four-finish conditions failed differently: seed 2 collided at 0.25% but
+finished within tolerance at 0.50%; at 0.50%, seed 4 reported arrival
+0.122 m from the goal. The counts describe five seeds on one route and do
+not establish a safe bias cutoff. Position RMS covers only executed steps,
+including the shorter drives that stopped at collisions.
+
+[All 25 drives, wheel scales and summaries](../experiments/studies/residual_bias.json):
+
+```bash
+python scripts/residual_bias_study.py run --seeds 0 1 2 3 4 --output experiments/studies/residual_bias.json
+MPLBACKEND=Agg python scripts/residual_bias_study.py plot experiments/studies/residual_bias.json --output experiments/plots/residual_bias.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |

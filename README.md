@@ -30,6 +30,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 20 | Early and later localization error on the same replay | complete |
 | 21 | Effect of wheel calibration on late localization error | complete |
 | 22 | Closed-loop navigation with calibrated two-return localization | complete |
+| 23 | Closed-loop navigation under intermediate wheel biases | complete |
+
+At opposing wheel biases of 0%, 0.25%, 0.50%, 0.75% and 1%, the two-return
+filter finished within 0.10 m of the true goal without collision on **5, 4,
+4, 3 and 0 of five drives**, respectively.
+[Phase 23 results and reproduction commands](docs/roadmap.md#phase-23--residual-wheel-bias).
 
 With exact wheel calibration, the two-return filter steered to within 0.10 m
 of the true goal without a collision on **5/5** seeds. With opposing 1% wheel

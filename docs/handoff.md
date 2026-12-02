@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
-**Date:** 30 November 2026
-**Latest work:** Phase 22 — [closed-loop calibration](roadmap.md#phase-22--closed-loop-calibration)
-**Verification:** 331 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 330 passed.
+**Date:** 2 December 2026
+**Latest work:** Phase 23 — [residual wheel bias](roadmap.md#phase-23--residual-wheel-bias)
+**Verification:** 332 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 331 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -35,6 +35,7 @@ pre-phase baseline 330 passed.
 | 20 | Matched 19-second prefixes and continuous later-window scoring | complete |
 | 21 | Paired calibration comparison on five full-route recordings | complete |
 | 22 | True goal attainment with biased and calibrated two-return steering | complete |
+| 23 | Residual bias sweep with paired seeds and true finish counts | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).
