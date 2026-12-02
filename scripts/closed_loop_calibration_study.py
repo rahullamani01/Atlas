@@ -7,14 +7,13 @@ from atlas.evaluation import get_scenario, run_localization, summarize
 from atlas.evaluation.study_cli import run_or_plot
 
 
-def run_study(seeds: list[int]) -> dict:
+def run_calibration_conditions(seeds, scenario, conditions):
+    """Drive each labeled wheel-scale condition and score true finishes identically."""
     if not seeds or min(seeds) < 0 or len(set(seeds)) != len(seeds):
         raise ValueError("provide distinct, non-negative seeds")
-    scenario = get_scenario("localization")
-    calibrated = replace(scenario, wheel_scale_left=1.0, wheel_scale_right=1.0)
     tolerance = PathFollower().goal_tolerance
     results, summary = [], {}
-    for label, condition in (("biased", scenario), ("calibrated", calibrated)):
+    for label, condition in conditions:
         drives = []
         for seed in seeds:
             metrics = run_localization(
@@ -35,11 +34,19 @@ def run_study(seeds: list[int]) -> dict:
     config = asdict(scenario)
     config["world"] = f"{scenario.world.__module__}.{scenario.world.__qualname__}"
     return {
-        "scenario": config, "calibrated_wheel_scales": [1.0, 1.0],
+        "scenario": config,
         "particles": 800, "beams": 2, "beam_selection": "widest_pair",
         "likelihood_scale": 6.0, "goal_tolerance": tolerance, "seeds": seeds,
         "results": results, "summary": summary,
     }
+
+
+def run_study(seeds: list[int]) -> dict:
+    scenario = get_scenario("localization")
+    calibrated = replace(scenario, wheel_scale_left=1.0, wheel_scale_right=1.0)
+    data = run_calibration_conditions(seeds, scenario, (("biased", scenario), ("calibrated", calibrated)))
+    data["calibrated_wheel_scales"] = [1.0, 1.0]
+    return data
 
 
 def plot_study(data: dict, output: Path) -> None:

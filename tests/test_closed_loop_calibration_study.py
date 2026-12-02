@@ -29,3 +29,23 @@ def test_true_finish_requires_clearance_and_true_distance(monkeypatch):
         assert group["reported_arrivals"] == 2
         assert group["collision_free_true_finishes"] == 1
         assert group["collisions"] == 1
+
+
+def test_residual_bias_conditions_pair_the_same_seeds(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import residual_bias_study
+    import closed_loop_calibration_study
+
+    calls = []
+
+    def drive(condition, seed, **options):
+        calls.append((condition.wheel_scale_left, condition.wheel_scale_right, seed))
+        return SimpleNamespace(metrics=dict(reached=True, collisions=0, true_goal_distance=0.05,
+                                            filter_rms=0.1, duration=1))
+
+    monkeypatch.setattr(closed_loop_calibration_study, "run_localization", drive)
+    data = residual_bias_study.run_study([3, 1])
+    assert calls == [(1 - bias, 1 + bias, seed) for bias in (0, 0.0025, 0.005, 0.0075, 0.01)
+                     for seed in (3, 1)]
+    assert list(data["settings"]) == ["0.00%", "0.25%", "0.50%", "0.75%", "1.00%"]
+    assert all(group["collision_free_true_finishes"] == 2 for group in data["summary"].values())
