@@ -658,6 +658,37 @@ python scripts/residual_bias_study.py run --seeds 0 1 2 3 4 --output experiments
 MPLBACKEND=Agg python scripts/residual_bias_study.py plot experiments/studies/residual_bias.json --output experiments/plots/residual_bias.png
 ```
 
+### Phase 24 — Swapping wheel bias direction
+
+Does it matter which wheel reads high? For seeds 0–4, swap left and right
+odometry scales at each nonzero Phase 23 magnitude. Negative signed bias in
+the JSON and plot means **left high**; positive means **right high**. Record one
+zero-bias control per seed. All 25 overlapping drives and their summaries
+exactly reproduced Phase 23. The same two-return filter steered each drive;
+true finishes require zero collisions and final true distance ≤ 0.10 m.
+
+| Bias per wheel | Reported arrivals (left / right high) | True finishes (left / right high) | Collisions (left / right high) |
+|---:|---:|---:|---:|
+| 0% (shared control) | 5 | 5 | 0 |
+| 0.25% | 5 / 4 | 5 / 4 | 0 / 1 |
+| 0.50% | 5 / 5 | 4 / 4 | 0 / 0 |
+| 0.75% | 5 / 4 | 4 / 3 | 0 / 1 |
+| 1.00% | 5 / 1 | 2 / 0 | 0 / 4 |
+
+At 1%, reversing the bias eliminated the four observed collisions, but three
+of the five left-high drives still reported arrival outside tolerance. Equal
+counts can also hide a change: at 0.50%, seed 2 finished only with the right
+wheel high and seed 4 only with the left wheel high. These are paired seeds,
+not identical trajectories: each filter steers from its own estimate. The
+result does not establish which direction is preferable on other routes.
+
+[All 45 drives and the 20 same-seed direction pairs](../experiments/studies/bias_direction.json):
+
+```bash
+python scripts/bias_direction_study.py run --seeds 0 1 2 3 4 --output experiments/studies/bias_direction.json
+MPLBACKEND=Agg python scripts/bias_direction_study.py plot experiments/studies/bias_direction.json --output experiments/plots/bias_direction.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |

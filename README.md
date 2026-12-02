@@ -31,6 +31,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 21 | Effect of wheel calibration on late localization error | complete |
 | 22 | Closed-loop navigation with calibrated two-return localization | complete |
 | 23 | Closed-loop navigation under intermediate wheel biases | complete |
+| 24 | Effect of swapping which wheel reads high | complete |
+
+At 1% opposing wheel bias, a high-reading left wheel produced no collisions
+but only **2/5 true finishes**; a high-reading right wheel produced **0/5**
+and four collisions on the same route and seeds.
+[Phase 24 results and reproduction commands](docs/roadmap.md#phase-24--swapping-wheel-bias-direction).
 
 At opposing wheel biases of 0%, 0.25%, 0.50%, 0.75% and 1%, the two-return
 filter finished within 0.10 m of the true goal without collision on **5, 4,
