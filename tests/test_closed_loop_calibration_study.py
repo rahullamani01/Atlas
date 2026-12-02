@@ -49,3 +49,24 @@ def test_residual_bias_conditions_pair_the_same_seeds(monkeypatch):
                      for seed in (3, 1)]
     assert list(data["settings"]) == ["0.00%", "0.25%", "0.50%", "0.75%", "1.00%"]
     assert all(group["collision_free_true_finishes"] == 2 for group in data["summary"].values())
+
+
+def test_bias_direction_pairs_wheel_sign_within_seed(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import bias_direction_study
+    import closed_loop_calibration_study
+
+    def drive(condition, seed, **options):
+        left_high = condition.wheel_scale_left > condition.wheel_scale_right
+        distance = 0.05 if left_high == (seed == 3) else 0.2
+        return SimpleNamespace(metrics=dict(reached=True, collisions=0, true_goal_distance=distance,
+                                            filter_rms=0.1, duration=1))
+
+    monkeypatch.setattr(closed_loop_calibration_study, "run_localization", drive)
+    data = bias_direction_study.run_study([3, 1])
+    assert len(data["results"]) == 18
+    assert data["paired_finishes"] == [
+        {"magnitude_percent": magnitude, "seed": seed,
+         "left_high_true_finish": seed == 3, "right_high_true_finish": seed == 1}
+        for magnitude in (0.25, 0.5, 0.75, 1.0) for seed in (3, 1)
+    ]

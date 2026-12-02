@@ -7,6 +7,10 @@ from atlas.evaluation import get_scenario, run_localization, summarize
 from atlas.evaluation.study_cli import run_or_plot
 
 
+def is_true_finish(metrics, tolerance):
+    return metrics["collisions"] == 0 and metrics["true_goal_distance"] <= tolerance
+
+
 def run_calibration_conditions(seeds, scenario, conditions):
     """Drive each labeled wheel-scale condition and score true finishes identically."""
     if not seeds or min(seeds) < 0 or len(set(seeds)) != len(seeds):
@@ -25,7 +29,7 @@ def run_calibration_conditions(seeds, scenario, conditions):
         summary[label] = {
             "reported_arrivals": sum(int(m["reached"]) for m in drives),
             "collision_free_true_finishes": sum(
-                m["collisions"] == 0 and m["true_goal_distance"] <= tolerance for m in drives
+                is_true_finish(m, tolerance) for m in drives
             ),
             "collisions": sum(m["collisions"] for m in drives),
             **{key: summarize([m[key] for m in drives]).as_dict()
