@@ -32,6 +32,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 22 | Closed-loop navigation with calibrated two-return localization | complete |
 | 23 | Closed-loop navigation under intermediate wheel biases | complete |
 | 24 | Effect of swapping which wheel reads high | complete |
+| 25 | Wheel bias on outbound and return routes | complete |
+
+Swapping start and goal changed navigation outcomes even with exact wheel
+calibration: **5/5** outbound drives finished within 0.10 m without collision,
+versus **3/5** return drives. All ten reported arrival.
+[Phase 25 results and reproduction commands](docs/roadmap.md#phase-25--outbound-and-return-routes).
 
 At 1% opposing wheel bias, a high-reading left wheel produced no collisions
 but only **2/5 true finishes**; a high-reading right wheel produced **0/5**

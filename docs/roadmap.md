@@ -689,6 +689,37 @@ python scripts/bias_direction_study.py run --seeds 0 1 2 3 4 --output experiment
 MPLBACKEND=Agg python scripts/bias_direction_study.py plot experiments/studies/bias_direction.json --output experiments/plots/bias_direction.png
 ```
 
+### Phase 25 — Outbound and return routes
+
+Does Phase 24's ordering at 1% opposing bias hold when the robot drives back
+across the same world? Swap start `(1.125, 1.125)` and goal `(18.125, 18.125)`
+and plan again with A*. Both plans contain 104 waypoints, but the return plan
+is not the outbound sequence in reverse. Each run starts fresh, facing along
+its own plan. For each direction and seed (0–4), run left-high (1.01/0.99),
+exact (1.00/1.00) and right-high (0.99/1.01) wheel scales. The filter
+steers with 800 particles, the widest two returns and likelihood scale 6.0.
+All 15 outbound drives exactly reproduced their Phase 24 metrics.
+
+| Wheel scales | Reported arrivals (out / return) | Collision-free true finishes (out / return) | Collisions (out / return) |
+|---|---:|---:|---:|
+| Left high | 5 / 4 | 2 / 0 | 0 / 1 |
+| Exact | 5 / 5 | 5 / 3 | 0 / 0 |
+| Right high | 1 / 4 | 0 / 1 | 4 / 1 |
+
+With exact scales, return seeds 0 and 1 reported arrival 0.274 m and 0.333 m
+from the goal, outside the 0.10 m tolerance. With the left wheel high, all
+four reported return arrivals were more than 2 m away. The outbound advantage
+of a high-reading left wheel did not carry over to these return runs. Changing
+endpoints changes the plan, initial heading and observations together; five
+seeds on one map cannot identify which of these explains the difference.
+
+[All 30 drives, endpoints and per-condition scores](../experiments/studies/return_route.json):
+
+```bash
+python scripts/return_route_study.py run --seeds 0 1 2 3 4 --output experiments/studies/return_route.json
+MPLBACKEND=Agg python scripts/return_route_study.py plot experiments/studies/return_route.json --output experiments/plots/return_route.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
