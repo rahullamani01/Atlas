@@ -70,3 +70,25 @@ def test_bias_direction_pairs_wheel_sign_within_seed(monkeypatch):
          "left_high_true_finish": seed == 3, "right_high_true_finish": seed == 1}
         for magnitude in (0.25, 0.5, 0.75, 1.0) for seed in (3, 1)
     ]
+
+
+def test_return_trip_changes_only_endpoints_between_sweeps(monkeypatch):
+    from dataclasses import replace
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import return_route_study
+
+    scenario = return_route_study.get_scenario("localization")
+    calls = []
+
+    def sweep(seeds, *, percentages, scenario):
+        calls.append((seeds, percentages, scenario))
+        return scenario.start
+
+    monkeypatch.setattr(return_route_study, "run_bias_sweep", sweep)
+    data = return_route_study.run_study([3, 0])
+    assert data["routes"] == {"outbound": scenario.start, "return": scenario.goal}
+    assert calls == [
+        ([3, 0], (-1.0, 0.0, 1.0), route) for route in
+        (scenario, replace(scenario, start=scenario.goal, goal=scenario.start))
+    ]
