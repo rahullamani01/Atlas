@@ -720,6 +720,38 @@ python scripts/return_route_study.py run --seeds 0 1 2 3 4 --output experiments/
 MPLBACKEND=Agg python scripts/return_route_study.py plot experiments/studies/return_route.json --output experiments/plots/return_route.png
 ```
 
+### Phase 26 — Choice of return path
+
+Phase 25's newly planned return route was not the outbound waypoint sequence
+in reverse. Hold the return endpoints fixed, from `(18.125, 18.125)` to
+`(1.125, 1.125)`, and compare both plans. The second condition runs A* from
+the destination to the departure point, then reverses the waypoints before
+driving. Both plans have 104 waypoints. The robot starts facing along its
+plan (−149.0° for the replanned return and 180° for the reversed outbound).
+Use seeds 0–4, 800 particles, widest-pair selection and likelihood scale 6.0.
+All 15 replanned control drives exactly reproduced Phase 25's return metrics.
+
+| Wheel scales | Reported arrivals (replanned / reversed) | Collision-free true finishes (replanned / reversed) | Collisions (replanned / reversed) |
+|---|---:|---:|---:|
+| Left high (1.01/0.99) | 4 / 3 | 0 / 0 | 1 / 2 |
+| Exact (1.00/1.00) | 5 / 4 | 3 / 4 | 0 / 1 |
+| Right high (0.99/1.01) | 4 / 0 | 1 / 0 | 1 / 5 |
+
+With exact calibration the reversed plan brought four drives within the
+0.10 m tolerance; the fifth collided. The replanned control had no collisions
+but two false arrivals. With the right wheel high, every reversed-plan drive
+collided. Holding endpoints fixed did not hold navigation outcomes fixed.
+The experiment compares whole plans, including their different starting
+headings; it cannot attribute the differences to a particular turn or
+generalize them beyond these seeds and this map.
+
+[All 30 drives and condition summaries](../experiments/studies/return_plan.json):
+
+```bash
+python scripts/return_plan_study.py run --seeds 0 1 2 3 4 --output experiments/studies/return_plan.json
+MPLBACKEND=Agg python scripts/return_plan_study.py plot experiments/studies/return_plan.json --output experiments/plots/return_plan.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |

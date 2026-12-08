@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
-**Date:** 6 December 2026
-**Latest work:** Phase 25 — [outbound and return routes](roadmap.md#phase-25--outbound-and-return-routes)
-**Verification:** 334 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 333 passed.
+**Date:** 8 December 2026
+**Latest work:** Phase 26 — [choice of return path](roadmap.md#phase-26--choice-of-return-path)
+**Verification:** 335 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 334 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -38,6 +38,7 @@ pre-phase baseline 333 passed.
 | 23 | Residual bias sweep with paired seeds and true finish counts | complete |
 | 24 | Matched left-high and right-high wheel bias magnitudes | complete |
 | 25 | Matched wheel bias conditions on outbound and return routes | complete |
+| 26 | Two return plans with the same endpoints, wheel scales and seeds | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).
