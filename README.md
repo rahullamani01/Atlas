@@ -33,6 +33,11 @@ project in Python (motion model, planning, control, sensing, localization).
 | 23 | Closed-loop navigation under intermediate wheel biases | complete |
 | 24 | Effect of swapping which wheel reads high | complete |
 | 25 | Wheel bias on outbound and return routes | complete |
+| 26 | Return navigation on replanned vs reversed outbound paths | complete |
+
+On the same return journey, reversing the outbound waypoints instead of
+replanning changed right-high 1% wheel-bias collisions from **1/5 to 5/5**.
+[Phase 26 results and reproduction commands](docs/roadmap.md#phase-26--choice-of-return-path).
 
 Swapping start and goal changed navigation outcomes even with exact wheel
 calibration: **5/5** outbound drives finished within 0.10 m without collision,
