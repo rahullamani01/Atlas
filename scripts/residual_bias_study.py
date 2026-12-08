@@ -7,7 +7,8 @@ from atlas.evaluation import get_scenario
 from atlas.evaluation.study_cli import run_or_plot
 
 
-def run_study(seeds: list[int], *, percentages=(0.0, 0.25, 0.50, 0.75, 1.0), scenario=None) -> dict:
+def run_study(seeds: list[int], *, percentages=(0.0, 0.25, 0.50, 0.75, 1.0),
+              scenario=None, reverse_plan=False) -> dict:
     if scenario is None:
         scenario = get_scenario("localization")
     conditions = []
@@ -17,7 +18,7 @@ def run_study(seeds: list[int], *, percentages=(0.0, 0.25, 0.50, 0.75, 1.0), sce
         left, right = 1 - percent / 100, 1 + percent / 100
         conditions.append((label, replace(scenario, wheel_scale_left=left, wheel_scale_right=right)))
         settings[label] = {"bias_percent": percent, "wheel_scale_left": left, "wheel_scale_right": right}
-    data = run_calibration_conditions(seeds, scenario, conditions)
+    data = run_calibration_conditions(seeds, scenario, conditions, reverse_plan=reverse_plan)
     data["settings"] = settings
     return data
 

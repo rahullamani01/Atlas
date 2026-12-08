@@ -17,7 +17,7 @@ def test_true_finish_requires_clearance_and_true_distance(monkeypatch):
     def drive(condition, seed, **options):
         calls.append((condition.wheel_scale_left, condition.wheel_scale_right, seed))
         assert options == dict(particles=800, beams=2, beam_selection="widest_pair",
-                               likelihood_scale=6.0, include_drive_metrics=True)
+                               likelihood_scale=6.0, include_drive_metrics=True, reverse_plan=False)
         reached, collisions, distance = [(1, 0, 0.101), (0, 1, 0.09), (0, 0, 0.1), (1, 0, 0.23)][seed]
         return SimpleNamespace(metrics=dict(reached=reached, collisions=collisions,
                                             true_goal_distance=distance, filter_rms=0.2, duration=1))
