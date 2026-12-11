@@ -368,6 +368,7 @@ def _drive_localization(
     likelihood_scale: float,
     capture: bool,
     reverse_plan: bool = False,
+    initial_heading: float | None = None,
 ) -> tuple[
     LocalizationMetrics,
     DifferentialDriveRobot,
@@ -380,7 +381,12 @@ def _drive_localization(
     world, grid, _, path = _plan(planning_scenario)
     if reverse_plan:
         path.reverse()
-    robot = DifferentialDriveRobot(pose=_start_pose(path))
+    start_pose = _start_pose(path)
+    if initial_heading is not None:
+        if not math.isfinite(initial_heading):
+            raise ValueError("initial_heading must be finite")
+        start_pose.theta = initial_heading
+    robot = DifferentialDriveRobot(pose=start_pose)
     follower = PathFollower(heading_pid=_heading_pid("pid"))
     sim = Simulator(world, robot, dt=scenario.dt, method="midpoint")
     lidar = Lidar(
@@ -480,15 +486,17 @@ def run_localization(
     likelihood_scale: float = LIKELIHOOD_SCALE,
     include_drive_metrics: bool = False,
     reverse_plan: bool = False,
+    initial_heading: float | None = None,
 ) -> ScenarioResult:
     """Drive on the filter estimate. Optionally report elapsed simulation time
     and the final truth-to-goal distance, including drives that end early.
     With reverse_plan, search from goal to start and follow the waypoints in
     reverse order, still driving from scenario.start to scenario.goal.
+    initial_heading overrides the path-derived starting yaw in radians.
     """
     metrics, robot, path, steps, _ = _drive_localization(
         scenario, seed, particles, beams, beam_selection, likelihood_scale,
-        capture=False, reverse_plan=reverse_plan,
+        capture=False, reverse_plan=reverse_plan, initial_heading=initial_heading,
     )
     values = metrics.as_dict()
     if include_drive_metrics:

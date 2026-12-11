@@ -11,7 +11,7 @@ def is_true_finish(metrics, tolerance):
     return metrics["collisions"] == 0 and metrics["true_goal_distance"] <= tolerance
 
 
-def run_calibration_conditions(seeds, scenario, conditions, *, reverse_plan=False):
+def run_calibration_conditions(seeds, scenario, conditions, *, reverse_plan=False, initial_heading=None):
     """Drive each labeled wheel-scale condition and score true finishes identically."""
     if not seeds or min(seeds) < 0 or len(set(seeds)) != len(seeds):
         raise ValueError("provide distinct, non-negative seeds")
@@ -23,6 +23,7 @@ def run_calibration_conditions(seeds, scenario, conditions, *, reverse_plan=Fals
             metrics = run_localization(
                 condition, seed, particles=800, beams=2, beam_selection="widest_pair",
                 likelihood_scale=6.0, include_drive_metrics=True, reverse_plan=reverse_plan,
+                initial_heading=initial_heading,
             ).metrics
             drives.append(metrics)
             results.append({"seed": seed, "calibration": label, "metrics": metrics})
