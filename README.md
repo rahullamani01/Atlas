@@ -34,6 +34,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 24 | Effect of swapping which wheel reads high | complete |
 | 25 | Wheel bias on outbound and return routes | complete |
 | 26 | Return navigation on replanned vs reversed outbound paths | complete |
+| 27 | Return path and initial heading varied independently | complete |
+
+With 1% right-high wheel bias, the reversed outbound path produced five
+collisions in five drives at **both** tested headings. The replanned return
+produced one in five at each heading.
+[Phase 27 results and reproduction commands](docs/roadmap.md#phase-27--return-path-and-initial-heading).
 
 On the same return journey, reversing the outbound waypoints instead of
 replanning changed right-high 1% wheel-bias collisions from **1/5 to 5/5**.
