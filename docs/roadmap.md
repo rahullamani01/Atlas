@@ -752,6 +752,38 @@ python scripts/return_plan_study.py run --seeds 0 1 2 3 4 --output experiments/s
 MPLBACKEND=Agg python scripts/return_plan_study.py plot experiments/studies/return_plan.json --output experiments/plots/return_plan.png
 ```
 
+### Phase 27 — Return path and initial heading
+
+In Phase 26 each path set its own initial yaw. Does the collision difference
+persist at the same yaw? Run both return paths at both native headings, derived
+from the first and sixth waypoints rather than rounded angles. Initialize the
+robot, wheel odometry and particle-filter prior consistently. Keep endpoints,
+seeds 0–4, scales 0.99/1.01, 800 particles, widest-pair selection and likelihood
+scale 6.0 fixed. This changes the robot's starting orientation, not the
+accuracy of its heading prior.
+
+| Return path | Initial yaw | Reported arrivals | Collision-free true finishes (≤0.10 m) | Collisions |
+|---|---:|---:|---:|---:|
+| Replanned | −149.04° (native) | 4/5 | 1/5 | 1 |
+| Replanned | 180° | 4/5 | 2/5 | 1 |
+| Reversed outbound | −149.04° | 0/5 | 0/5 | 5 |
+| Reversed outbound | 180° (native) | 0/5 | 0/5 | 5 |
+
+All ten native-heading drives reproduced their Phase 26 metrics exactly. The
+collision-count difference persisted at both headings. Heading still mattered
+for individual outcomes: on the replanned path seed 4 collided at −149.04°
+but finished 0.099 m from the goal at 180°, while seed 2 collided at 180°.
+These runs isolate the initial-heading choice from the waypoint choice for
+this condition. They do not identify a failing waypoint or establish a
+general preference across maps, calibration errors or heading angles.
+
+[All 20 drives and unrounded headings](../experiments/studies/return_heading.json):
+
+```bash
+python scripts/return_heading_study.py run --seeds 0 1 2 3 4 --output experiments/studies/return_heading.json
+MPLBACKEND=Agg python scripts/return_heading_study.py plot experiments/studies/return_heading.json --output experiments/plots/return_heading.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |

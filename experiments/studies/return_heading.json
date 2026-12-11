@@ -1,0 +1,623 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cells": [
+    {
+      "plan": "replanned return",
+      "heading_source": "replanned return",
+      "heading_rad": -2.601173153319209,
+      "scenario": {
+        "name": "localization",
+        "kind": "localization",
+        "world": "atlas.evaluation.scenarios.demo_world",
+        "prior_world": null,
+        "start": [
+          18.125,
+          18.125
+        ],
+        "goal": [
+          1.125,
+          1.125
+        ],
+        "goal_sequence": [],
+        "resolution": 0.25,
+        "inflation": 0.25,
+        "dt": 0.05,
+        "max_steps": 6000,
+        "controller": "pid",
+        "yaw_bias": 0.0,
+        "inject_step": null,
+        "inject_rect": null,
+        "kidnap_step": null,
+        "kidnap_pose": null,
+        "coverage_target": 0.95,
+        "lidar_sigma": 0.02,
+        "wheel_scale_left": 0.99,
+        "wheel_scale_right": 1.01,
+        "loop_closure": true,
+        "map_repair": true
+      },
+      "particles": 800,
+      "beams": 2,
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "goal_tolerance": 0.1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "results": [
+        {
+          "seed": 0,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.736968928296818,
+            "odometry_max": 19.126846908060177,
+            "filter_rms": 0.13134846775673686,
+            "filter_max": 0.2281311896046798,
+            "filter_heading_rms_deg": 0.8556531541429535,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 58.550000000000004,
+            "true_goal_distance": 0.21253163953835616
+          }
+        },
+        {
+          "seed": 1,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.861261785141798,
+            "odometry_max": 19.1156127114734,
+            "filter_rms": 0.10171793982468921,
+            "filter_max": 0.30182688047179346,
+            "filter_heading_rms_deg": 0.6825981253855057,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 59.1,
+            "true_goal_distance": 0.14750140816098542
+          }
+        },
+        {
+          "seed": 2,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 10.006000599990939,
+            "odometry_max": 19.137577464269192,
+            "filter_rms": 0.10356840822986613,
+            "filter_max": 0.22967049598892972,
+            "filter_heading_rms_deg": 0.6811998570512016,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 59.800000000000004,
+            "true_goal_distance": 0.12633313360073295
+          }
+        },
+        {
+          "seed": 3,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.637562245566548,
+            "odometry_max": 19.014617755843567,
+            "filter_rms": 0.07438882211484033,
+            "filter_max": 0.1464829335038734,
+            "filter_heading_rms_deg": 0.5879760341752619,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 58.45,
+            "true_goal_distance": 0.06309805897892577
+          }
+        },
+        {
+          "seed": 4,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 4.904868295798688,
+            "odometry_max": 10.862677255909752,
+            "filter_rms": 3.8914460045017756,
+            "filter_max": 8.908534449122827,
+            "filter_heading_rms_deg": 37.235960076325625,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 37.2,
+            "true_goal_distance": 18.68335709568713
+          }
+        }
+      ],
+      "summary": {
+        "right high": {
+          "reported_arrivals": 4,
+          "collision_free_true_finishes": 1,
+          "collisions": 1,
+          "filter_rms": {
+            "count": 5,
+            "mean": 0.8604939284855817,
+            "std": 1.6944735223995986,
+            "minimum": 0.07438882211484033,
+            "maximum": 3.8914460045017756
+          },
+          "duration": {
+            "count": 5,
+            "mean": 54.620000000000005,
+            "std": 9.752858555315976,
+            "minimum": 37.2,
+            "maximum": 59.800000000000004
+          },
+          "true_goal_distance": {
+            "count": 5,
+            "mean": 3.8465642671932256,
+            "std": 8.294190991977915,
+            "minimum": 0.06309805897892577,
+            "maximum": 18.68335709568713
+          }
+        }
+      }
+    },
+    {
+      "plan": "replanned return",
+      "heading_source": "reversed outbound",
+      "heading_rad": 3.141592653589793,
+      "scenario": {
+        "name": "localization",
+        "kind": "localization",
+        "world": "atlas.evaluation.scenarios.demo_world",
+        "prior_world": null,
+        "start": [
+          18.125,
+          18.125
+        ],
+        "goal": [
+          1.125,
+          1.125
+        ],
+        "goal_sequence": [],
+        "resolution": 0.25,
+        "inflation": 0.25,
+        "dt": 0.05,
+        "max_steps": 6000,
+        "controller": "pid",
+        "yaw_bias": 0.0,
+        "inject_step": null,
+        "inject_rect": null,
+        "kidnap_step": null,
+        "kidnap_pose": null,
+        "coverage_target": 0.95,
+        "lidar_sigma": 0.02,
+        "wheel_scale_left": 0.99,
+        "wheel_scale_right": 1.01,
+        "loop_closure": true,
+        "map_repair": true
+      },
+      "particles": 800,
+      "beams": 2,
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "goal_tolerance": 0.1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "results": [
+        {
+          "seed": 0,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.958930676049707,
+            "odometry_max": 19.195717791391914,
+            "filter_rms": 0.09710202156233738,
+            "filter_max": 0.23110573010860147,
+            "filter_heading_rms_deg": 0.7427868858008869,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 59.6,
+            "true_goal_distance": 0.1346174280741464
+          }
+        },
+        {
+          "seed": 1,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.890448767196949,
+            "odometry_max": 19.088698289550056,
+            "filter_rms": 0.0999978871761255,
+            "filter_max": 0.2005042414937289,
+            "filter_heading_rms_deg": 0.8079389155310457,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 59.35,
+            "true_goal_distance": 0.11262327824697525
+          }
+        },
+        {
+          "seed": 2,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 4.866015289459866,
+            "odometry_max": 10.90910639571627,
+            "filter_rms": 2.6371845659297244,
+            "filter_max": 6.715376441482104,
+            "filter_heading_rms_deg": 29.55380953671061,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 37.550000000000004,
+            "true_goal_distance": 16.39329252838667
+          }
+        },
+        {
+          "seed": 3,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.668887970873877,
+            "odometry_max": 19.018184731427958,
+            "filter_rms": 0.06972428543375381,
+            "filter_max": 0.16333063463444009,
+            "filter_heading_rms_deg": 0.6110216532907982,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 58.550000000000004,
+            "true_goal_distance": 0.06542382778819913
+          }
+        },
+        {
+          "seed": 4,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.738734853602542,
+            "odometry_max": 19.06651484104936,
+            "filter_rms": 0.07756777526293489,
+            "filter_max": 0.14056305211594491,
+            "filter_heading_rms_deg": 0.5705774748395855,
+            "collisions": 0,
+            "reached": 1.0,
+            "duration": 58.75,
+            "true_goal_distance": 0.09851502695862241
+          }
+        }
+      ],
+      "summary": {
+        "right high": {
+          "reported_arrivals": 4,
+          "collision_free_true_finishes": 2,
+          "collisions": 1,
+          "filter_rms": {
+            "count": 5,
+            "mean": 0.5963153070729752,
+            "std": 1.1409523788594265,
+            "minimum": 0.06972428543375381,
+            "maximum": 2.6371845659297244
+          },
+          "duration": {
+            "count": 5,
+            "mean": 54.760000000000005,
+            "std": 9.630186914073889,
+            "minimum": 37.550000000000004,
+            "maximum": 59.6
+          },
+          "true_goal_distance": {
+            "count": 5,
+            "mean": 3.360894417890923,
+            "std": 7.285375330460504,
+            "minimum": 0.06542382778819913,
+            "maximum": 16.39329252838667
+          }
+        }
+      }
+    },
+    {
+      "plan": "reversed outbound",
+      "heading_source": "replanned return",
+      "heading_rad": -2.601173153319209,
+      "scenario": {
+        "name": "localization",
+        "kind": "localization",
+        "world": "atlas.evaluation.scenarios.demo_world",
+        "prior_world": null,
+        "start": [
+          18.125,
+          18.125
+        ],
+        "goal": [
+          1.125,
+          1.125
+        ],
+        "goal_sequence": [],
+        "resolution": 0.25,
+        "inflation": 0.25,
+        "dt": 0.05,
+        "max_steps": 6000,
+        "controller": "pid",
+        "yaw_bias": 0.0,
+        "inject_step": null,
+        "inject_rect": null,
+        "kidnap_step": null,
+        "kidnap_pose": null,
+        "coverage_target": 0.95,
+        "lidar_sigma": 0.02,
+        "wheel_scale_left": 0.99,
+        "wheel_scale_right": 1.01,
+        "loop_closure": true,
+        "map_repair": true
+      },
+      "particles": 800,
+      "beams": 2,
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "goal_tolerance": 0.1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "results": [
+        {
+          "seed": 0,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.471879048213763,
+            "odometry_max": 20.491279236957595,
+            "filter_rms": 0.3618422878579079,
+            "filter_max": 1.442841516452295,
+            "filter_heading_rms_deg": 7.1393943402800595,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 57.050000000000004,
+            "true_goal_distance": 1.4494819873170974
+          }
+        },
+        {
+          "seed": 1,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.547446506886947,
+            "odometry_max": 18.885301098770768,
+            "filter_rms": 0.5664687665287861,
+            "filter_max": 2.3957917729251563,
+            "filter_heading_rms_deg": 10.596942478834094,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.550000000000004,
+            "true_goal_distance": 2.6569375674951727
+          }
+        },
+        {
+          "seed": 2,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.553402868404394,
+            "odometry_max": 18.903860282671882,
+            "filter_rms": 0.5707844579475532,
+            "filter_max": 2.4061968318701688,
+            "filter_heading_rms_deg": 10.582904405030016,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.6,
+            "true_goal_distance": 2.662330833913639
+          }
+        },
+        {
+          "seed": 3,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.692753616827424,
+            "odometry_max": 19.296025778703473,
+            "filter_rms": 0.550042503051773,
+            "filter_max": 2.2240432656425835,
+            "filter_heading_rms_deg": 10.659399507786617,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 54.0,
+            "true_goal_distance": 2.281397915043574
+          }
+        },
+        {
+          "seed": 4,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.703384027505898,
+            "odometry_max": 19.250970799290997,
+            "filter_rms": 0.5371743965314797,
+            "filter_max": 2.2286550607088036,
+            "filter_heading_rms_deg": 10.317026404460504,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 54.050000000000004,
+            "true_goal_distance": 2.3203673466508157
+          }
+        }
+      ],
+      "summary": {
+        "right high": {
+          "reported_arrivals": 0,
+          "collision_free_true_finishes": 0,
+          "collisions": 5,
+          "filter_rms": {
+            "count": 5,
+            "mean": 0.5172624823834999,
+            "std": 0.0879094864250832,
+            "minimum": 0.3618422878579079,
+            "maximum": 0.5707844579475532
+          },
+          "duration": {
+            "count": 5,
+            "mean": 54.45,
+            "std": 1.4709690683355656,
+            "minimum": 53.550000000000004,
+            "maximum": 57.050000000000004
+          },
+          "true_goal_distance": {
+            "count": 5,
+            "mean": 2.2741031300840597,
+            "std": 0.4948425449597839,
+            "minimum": 1.4494819873170974,
+            "maximum": 2.662330833913639
+          }
+        }
+      }
+    },
+    {
+      "plan": "reversed outbound",
+      "heading_source": "reversed outbound",
+      "heading_rad": 3.141592653589793,
+      "scenario": {
+        "name": "localization",
+        "kind": "localization",
+        "world": "atlas.evaluation.scenarios.demo_world",
+        "prior_world": null,
+        "start": [
+          18.125,
+          18.125
+        ],
+        "goal": [
+          1.125,
+          1.125
+        ],
+        "goal_sequence": [],
+        "resolution": 0.25,
+        "inflation": 0.25,
+        "dt": 0.05,
+        "max_steps": 6000,
+        "controller": "pid",
+        "yaw_bias": 0.0,
+        "inject_step": null,
+        "inject_rect": null,
+        "kidnap_step": null,
+        "kidnap_pose": null,
+        "coverage_target": 0.95,
+        "lidar_sigma": 0.02,
+        "wheel_scale_left": 0.99,
+        "wheel_scale_right": 1.01,
+        "loop_closure": true,
+        "map_repair": true
+      },
+      "particles": 800,
+      "beams": 2,
+      "beam_selection": "widest_pair",
+      "likelihood_scale": 6.0,
+      "goal_tolerance": 0.1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "results": [
+        {
+          "seed": 0,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.544999587674953,
+            "odometry_max": 18.867305807013807,
+            "filter_rms": 0.5633684001003546,
+            "filter_max": 2.4273694562423302,
+            "filter_heading_rms_deg": 10.51289885581369,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.5,
+            "true_goal_distance": 2.6586605844304527
+          }
+        },
+        {
+          "seed": 1,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.53399284178665,
+            "odometry_max": 18.911311736754996,
+            "filter_rms": 0.5655512865799546,
+            "filter_max": 2.3863840327272983,
+            "filter_heading_rms_deg": 10.483104978294676,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.45,
+            "true_goal_distance": 2.6204984604142076
+          }
+        },
+        {
+          "seed": 2,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 9.24679593874546,
+            "odometry_max": 20.222253457515993,
+            "filter_rms": 0.3895120044826372,
+            "filter_max": 1.5849630836029411,
+            "filter_heading_rms_deg": 7.8201720689592324,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 56.2,
+            "true_goal_distance": 1.6208589262882116
+          }
+        },
+        {
+          "seed": 3,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.524644801743891,
+            "odometry_max": 18.86752615352753,
+            "filter_rms": 0.5675402855107015,
+            "filter_max": 2.434358120799627,
+            "filter_heading_rms_deg": 10.31582779404509,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.45,
+            "true_goal_distance": 2.6839466908455236
+          }
+        },
+        {
+          "seed": 4,
+          "calibration": "right high",
+          "metrics": {
+            "odometry_rms": 8.55970816026367,
+            "odometry_max": 18.908813513583965,
+            "filter_rms": 0.561918614402993,
+            "filter_max": 2.416585404522231,
+            "filter_heading_rms_deg": 10.700366153595152,
+            "collisions": 1,
+            "reached": 0.0,
+            "duration": 53.6,
+            "true_goal_distance": 2.6466526005732853
+          }
+        }
+      ],
+      "summary": {
+        "right high": {
+          "reported_arrivals": 0,
+          "collision_free_true_finishes": 0,
+          "collisions": 5,
+          "filter_rms": {
+            "count": 5,
+            "mean": 0.5295781182153282,
+            "std": 0.07832847829439926,
+            "minimum": 0.3895120044826372,
+            "maximum": 0.5675402855107015
+          },
+          "duration": {
+            "count": 5,
+            "mean": 54.040000000000006,
+            "std": 1.2090285356433905,
+            "minimum": 53.45,
+            "maximum": 56.2
+          },
+          "true_goal_distance": {
+            "count": 5,
+            "mean": 2.446123452510336,
+            "std": 0.46190151709591176,
+            "minimum": 1.6208589262882116,
+            "maximum": 2.6839466908455236
+          }
+        }
+      }
+    }
+  ]
+}
