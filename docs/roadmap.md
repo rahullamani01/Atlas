@@ -784,6 +784,41 @@ python scripts/return_heading_study.py run --seeds 0 1 2 3 4 --output experiment
 MPLBACKEND=Agg python scripts/return_heading_study.py plot experiments/studies/return_heading.json --output experiments/plots/return_heading.png
 ```
 
+### Phase 28 — Tracing the first divergence
+
+Repeat Phase 27 with one diagnostic row per attempted 0.05 s step. The 20
+traced drives reproduced **all** Phase 27 metric dictionaries exactly. The
+21,787 rows record the command (m/s, rad/s), nearest waypoint to the estimate
+before the command (zero-based index and coordinates), and post-step true and
+estimated poses (m, m, rad), body clearance (m), time and stop reason. On a
+collision the simulator rejects the move: positive terminal clearance is the
+gap at the **last accepted pose**, not penetration at the rejected pose.
+
+For each path and seed, compare the two headings at equal elapsed times up to
+the shorter drive's stop. Define divergence as the first sampled true XY
+separation ≥0.10 m; this is a reporting threshold, not the first difference
+in any command or a localization failure detector. Four of five pairs crossed
+it on each path.
+
+**Seed 4, replanned return:** the pair crossed at 6.25 s (0.102 m apart;
+nearest waypoint indices 11 and 12). At the native −149.04° heading, the
+estimate was first ≥1 m from truth at 14.20 s, while targeting the region of
+waypoint 27. The drive collided at 37.20 s: nearest waypoint 63, true XY
+(0.221, 19.786), estimated XY (2.341, 11.134), position error 8.909 m.
+At 180°, error never exceeded 0.141 m and the robot reported arrival at
+58.75 s, truly 0.099 m from the goal. On the reversed outbound path the
+same seed first crossed the separation threshold at 28.50 s and **both**
+headings collided. A separation crossing locates an observable difference;
+it does not explain which observation or control decision caused a collision.
+
+[Full traces, waypoints and paired crossing times (gzip JSON)](../experiments/studies/return_trace.json.gz).
+Reproduce the recordings and plot seed 4's matched true trajectories:
+
+```bash
+python scripts/return_trace_study.py run --seeds 0 1 2 3 4 --output experiments/studies/return_trace.json.gz
+MPLBACKEND=Agg python scripts/return_trace_study.py plot experiments/studies/return_trace.json.gz --output experiments/plots/return_trace.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
