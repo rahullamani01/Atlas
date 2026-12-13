@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
-**Date:** 11 December 2026
-**Latest work:** Phase 27 — [return path and initial heading](roadmap.md#phase-27--return-path-and-initial-heading)
-**Verification:** 336 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 335 passed.
+**Date:** 13 December 2026
+**Latest work:** Phase 28 — [tracing the first divergence](roadmap.md#phase-28--tracing-the-first-divergence)
+**Verification:** 338 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 336 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -40,6 +40,7 @@ pre-phase baseline 335 passed.
 | 25 | Matched wheel bias conditions on outbound and return routes | complete |
 | 26 | Two return plans with the same endpoints, wheel scales and seeds | complete |
 | 27 | Two return paths crossed with both native starting headings | complete |
+| 28 | Step traces and matched-heading divergence on return paths | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).

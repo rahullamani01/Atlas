@@ -35,6 +35,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 25 | Wheel bias on outbound and return routes | complete |
 | 26 | Return navigation on replanned vs reversed outbound paths | complete |
 | 27 | Return path and initial heading varied independently | complete |
+| 28 | Step-by-step diagnosis of matched return drives | complete |
+
+On the replanned return, seed 4's two true trajectories were first 0.10 m
+apart at 6.25 s. One drive later collided with 8.91 m of localization error;
+the other stopped 0.099 m from the goal.
+[Phase 28 traces and reproduction commands](docs/roadmap.md#phase-28--tracing-the-first-divergence).
 
 With 1% right-high wheel bias, the reversed outbound path produced five
 collisions in five drives at **both** tested headings. The replanned return
