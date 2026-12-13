@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,15 @@ class World:
 
     def add_obstacle(self, obstacle: RectObstacle) -> None:
         self.obstacles.append(obstacle)
+
+    def body_clearance(self, x: float, y: float, radius: float) -> float:
+        """Gap from a collision-free circular body to the closest wall or rectangle."""
+        distance = min(x, y, self.width - x, self.height - y)
+        for rect in self.obstacles:
+            dx = max(rect.xmin - x, 0.0, x - rect.xmax)
+            dy = max(rect.ymin - y, 0.0, y - rect.ymax)
+            distance = min(distance, math.hypot(dx, dy))
+        return distance - radius
 
     def in_collision(self, x: float, y: float, radius: float) -> bool:
         """True if a circular robot at (x, y) hits a boundary or an obstacle."""

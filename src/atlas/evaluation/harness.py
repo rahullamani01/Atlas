@@ -369,6 +369,7 @@ def _drive_localization(
     capture: bool,
     reverse_plan: bool = False,
     initial_heading: float | None = None,
+    trace: list[dict] | None = None,
 ) -> tuple[
     LocalizationMetrics,
     DifferentialDriveRobot,
@@ -424,9 +425,11 @@ def _drive_localization(
     filter_errors: list[float] = []
     heading_errors: list[float] = []
 
-    for _ in range(scenario.max_steps):
+    for step in range(1, scenario.max_steps + 1):
         estimate = pf.estimate()
         command = follower.compute(estimate, path, scenario.dt)
+        if trace is not None:
+            waypoint = follower._nearest_index(estimate, path)
         wheel_l, wheel_r = robot.twist_to_wheel_speeds(
             command.v, command.w
         )
@@ -461,6 +464,24 @@ def _drive_localization(
                 (robot.pose.x, robot.pose.y, robot.pose.theta)
             )
 
+        if trace is not None:
+            pose = robot.pose
+            reason = None
+            if not ok:
+                reason = "collision"
+            elif follower.goal_reached:
+                reason = "reported_arrival"
+            elif step == scenario.max_steps:
+                reason = "step_limit"
+            trace.append({
+                "time_s": step * scenario.dt, "waypoint_index": waypoint,
+                "waypoint_xy": path[waypoint], "command_vw": (command.v, command.w),
+                "true_pose": (pose.x, pose.y, pose.theta),
+                "estimated_pose": (estimate.x, estimate.y, estimate.theta),
+                "clearance_m": world.body_clearance(pose.x, pose.y, robot.body_radius),
+                "stop_reason": reason,
+            })
+
         if not ok or follower.goal_reached:
             break
 
@@ -487,16 +508,19 @@ def run_localization(
     include_drive_metrics: bool = False,
     reverse_plan: bool = False,
     initial_heading: float | None = None,
+    trace: list[dict] | None = None,
 ) -> ScenarioResult:
     """Drive on the filter estimate. Optionally report elapsed simulation time
     and the final truth-to-goal distance, including drives that end early.
     With reverse_plan, search from goal to start and follow the waypoints in
     reverse order, still driving from scenario.start to scenario.goal.
     initial_heading overrides the path-derived starting yaw in radians.
+    If supplied, trace receives one row per attempted step, including its
+    command, nearest pre-command waypoint and post-step poses and clearance.
     """
     metrics, robot, path, steps, _ = _drive_localization(
         scenario, seed, particles, beams, beam_selection, likelihood_scale,
-        capture=False, reverse_plan=reverse_plan, initial_heading=initial_heading,
+        capture=False, reverse_plan=reverse_plan, initial_heading=initial_heading, trace=trace,
     )
     values = metrics.as_dict()
     if include_drive_metrics:
