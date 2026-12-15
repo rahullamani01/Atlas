@@ -9,20 +9,28 @@ from atlas.evaluation.harness import _plan, _start_pose
 from atlas.evaluation.study_cli import run_or_plot
 
 
-def run_study(seeds: list[int]) -> dict:
-    outbound = get_scenario("localization")
+def compare_return_headings(seeds, outbound, *, include_exact=False):
     inbound = replace(outbound, start=outbound.goal, goal=outbound.start)
-    headings = {
-        "replanned return": _start_pose(_plan(inbound)[-1]).theta,
-        "reversed outbound": _start_pose(_plan(outbound)[-1][::-1]).theta,
+    paths = {
+        "replanned return": _plan(inbound)[-1],
+        "reversed outbound": _plan(outbound)[-1][::-1],
     }
+    conditions = [("right high", inbound)]
+    if include_exact:
+        conditions.append(("exact", replace(inbound, wheel_scale_left=1.0, wheel_scale_right=1.0)))
     cells = []
     for plan, reverse in (("replanned return", False), ("reversed outbound", True)):
-        for source, heading in headings.items():
+        for source, path in paths.items():
+            heading = _start_pose(path).theta
             data = run_calibration_conditions(
-                seeds, inbound, [("right high", inbound)], reverse_plan=reverse, initial_heading=heading,
+                seeds, inbound, conditions, reverse_plan=reverse, initial_heading=heading,
             )
             cells.append({"plan": plan, "heading_source": source, "heading_rad": heading, **data})
+    return paths, cells
+
+
+def run_study(seeds: list[int]) -> dict:
+    _, cells = compare_return_headings(seeds, get_scenario("localization"))
     return {"seeds": seeds, "cells": cells}
 
 

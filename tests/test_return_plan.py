@@ -55,3 +55,22 @@ def test_clearance_includes_body_radius_walls_and_obstacle_corners():
     world = World(20, 20, [RectObstacle(7, 7, 8, 8)])
     assert world.body_clearance(1, 2, 0.25) == 0.75
     assert world.body_clearance(11, 12, 0.25) == 4.75
+
+
+def test_reflected_map_preserves_endpoints_and_offers_distinct_return_plans():
+    from atlas.evaluation.scenarios import demo_world, reflected_demo_world
+
+    original, reflected = demo_world(), reflected_demo_world()
+    assert (reflected.width, reflected.height) == (original.width, original.height)
+    assert [(r.xmin, r.ymin, r.xmax, r.ymax) for r in reflected.obstacles] == [
+        (r.xmin, original.height - r.ymax, r.xmax, original.height - r.ymin)
+        for r in original.obstacles
+    ]
+    outbound = replace(get_scenario("localization"), world=reflected_demo_world)
+    inbound = replace(outbound, start=outbound.goal, goal=outbound.start)
+    direct = harness._plan(inbound)[-1]
+    reverse = harness._plan(outbound)[-1][::-1]
+    assert direct[0] == reverse[0] == inbound.start
+    assert direct[-1] == reverse[-1] == inbound.goal
+    assert direct != reverse
+    assert harness._start_pose(direct).theta != harness._start_pose(reverse).theta
