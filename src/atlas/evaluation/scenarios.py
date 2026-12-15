@@ -36,6 +36,15 @@ def demo_world() -> World:
     ])
 
 
+def reflected_demo_world() -> World:
+    """Same arena as demo_world, with obstacles reflected across y = height/2."""
+    source = demo_world()
+    return World(source.width, source.height, [
+        RectObstacle(rect.xmin, source.height - rect.ymax, rect.xmax, source.height - rect.ymin)
+        for rect in source.obstacles
+    ])
+
+
 def slam_world() -> World:
     """The true world for Phase 10: one extra block in the wall gap."""
     return World(20, 20, [

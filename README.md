@@ -36,6 +36,12 @@ project in Python (motion model, planning, control, sensing, localization).
 | 26 | Return navigation on replanned vs reversed outbound paths | complete |
 | 27 | Return path and initial heading varied independently | complete |
 | 28 | Step-by-step diagnosis of matched return drives | complete |
+| 29 | Transfer of return-plan outcomes to a reflected obstacle layout | complete |
+
+With right-high wheel bias, the reversed outbound plan collided on all five
+seeds at both headings on both maps. The replanned return also became less
+reliable on the reflected map.
+[Phase 29 measurements](docs/roadmap.md#phase-29--second-map-transfer).
 
 On the replanned return, seed 4's two true trajectories were first 0.10 m
 apart at 6.25 s. One drive later collided with 8.91 m of localization error;
