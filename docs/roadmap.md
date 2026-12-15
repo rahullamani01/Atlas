@@ -819,6 +819,48 @@ python scripts/return_trace_study.py run --seeds 0 1 2 3 4 --output experiments/
 MPLBACKEND=Agg python scripts/return_trace_study.py plot experiments/studies/return_trace.json.gz --output experiments/plots/return_trace.png
 ```
 
+### Phase 29 — Second-map transfer
+
+Does Phase 27's right-high collision difference persist on another layout?
+Reflect the three obstacle rectangles across `y = 10 m` in the same 20 × 20 m
+arena, keeping the return endpoints fixed. Repeat the two-plan, two-heading
+comparison on both layouts, with exact wheel scales and with left/right scales
+0.99/1.01. Use seeds 0–4, 800 particles, widest-pair selection and likelihood
+scale 6.0 throughout. Each map supplies its own planned waypoints and native
+headings: the two paths differ on both maps (104 waypoints each on the
+original; 83 each on the reflected map). All 20 original right-high runs
+reproduced Phase 27 exactly, as did the ten native-heading exact-calibration
+controls against Phase 26.
+
+Each table entry is **reported arrivals / collision-free true finishes /
+collisions**, out of five. The true finish tolerance is 0.10 m.
+
+| Layout | Driven plan | Initial yaw | Exact | Right high |
+|---|---|---:|---|---|
+| Original | Replanned | −149.04° | 5 / 3 / 0 | 4 / 1 / 1 |
+| Original | Replanned | 180° | 5 / 5 / 0 | 4 / 2 / 1 |
+| Original | Reversed outbound | −149.04° | 5 / 5 / 0 | 0 / 0 / 5 |
+| Original | Reversed outbound | 180° | 4 / 4 / 1 | 0 / 0 / 5 |
+| Reflected | Replanned | −135° | 5 / 5 / 0 | 1 / 1 / 4 |
+| Reflected | Replanned | −141.34° | 5 / 5 / 0 | 3 / 3 / 2 |
+| Reflected | Reversed outbound | −135° | 5 / 2 / 0 | 0 / 0 / 5 |
+| Reflected | Reversed outbound | −141.34° | 5 / 1 / 0 | 0 / 0 / 5 |
+
+The reversed-plan right-high failures transferred, but the size of the
+collision gap did not: the replanned path had one collision at either heading
+on the original, versus four and two on the second map. Even with exact
+calibration the reflected reversed plan produced ten reported arrivals but
+only three true finishes. These are repeated seeds on two related layouts.
+The reflection changes path shape, length, headings and observations; it
+does not isolate any one geometric cause or establish a general failure rate.
+
+[Map rectangles, waypoint sequences and all 80 drives](../experiments/studies/map_transfer.json):
+
+```bash
+python scripts/map_transfer_study.py run --seeds 0 1 2 3 4 --output experiments/studies/map_transfer.json
+MPLBACKEND=Agg python scripts/map_transfer_study.py plot experiments/studies/map_transfer.json --output experiments/plots/map_transfer.png
+```
+
 ### 5.1 Controlled comparisons
 
 | Experiment | Comparison | Question |
