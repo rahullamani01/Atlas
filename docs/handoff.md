@@ -1,9 +1,9 @@
 # Handoff — Project ATLAS
 
-**Date:** 15 December 2026
-**Latest work:** Phase 29 — [second-map transfer](roadmap.md#phase-29--second-map-transfer)
-**Verification:** 339 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 338 passed.
+**Date:** 16 December 2026
+**Latest work:** Phase 30 — [recovery after a pose jump](roadmap.md#phase-30--recovery-after-a-pose-jump)
+**Verification:** 341 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
+pre-phase baseline 339 passed.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -42,6 +42,7 @@ pre-phase baseline 338 passed.
 | 27 | Two return paths crossed with both native starting headings | complete |
 | 28 | Step traces and matched-heading divergence on return paths | complete |
 | 29 | Paired return plans, headings and calibrations on two maps | complete |
+| 30 | Detection, reacquisition and true finishes with and without global relocalization | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).

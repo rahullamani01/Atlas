@@ -37,6 +37,11 @@ project in Python (motion model, planning, control, sensing, localization).
 | 27 | Return path and initial heading varied independently | complete |
 | 28 | Step-by-step diagnosis of matched return drives | complete |
 | 29 | Transfer of return-plan outcomes to a reflected obstacle layout | complete |
+| 30 | Global relocalization enabled vs alert-only after a pose jump | complete |
+
+After the same unobserved pose jump, all five seeds detected loss in 0.35 s.
+With global relocalization enabled, all five reached the true goal tolerance;
+with the alert alone, none did. [Phase 30 results](docs/roadmap.md#phase-30--recovery-after-a-pose-jump).
 
 With right-high wheel bias, the reversed outbound plan collided on all five
 seeds at both headings on both maps. The replanned return also became less
