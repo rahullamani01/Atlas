@@ -129,6 +129,18 @@ def test_relocalization_is_reproducible_for_a_seed():
     assert first.metrics == second.metrics
 
 
+def test_disabling_recovery_preserves_detection_and_pre_alert_drive():
+    scenario = replace(get_scenario("relocalization"), max_steps=275)
+    on = simulate_relocalization(scenario, seed=1, particles=200, beams=30)
+    off = simulate_relocalization(scenario, seed=1, particles=200, beams=30, recovery_enabled=False)
+    alerts = [next(e.step for e in t.events if e.kind == "lost") for t in (on, off)]
+    assert alerts[0] == alerts[1] > scenario.kidnap_step
+    assert on.residuals[:alerts[0] + 1] == off.residuals[:alerts[1] + 1]
+    assert on.trajectory[:alerts[0] + 2] == off.trajectory[:alerts[1] + 2]
+    assert on.metrics.relocalizations == 1 and off.metrics.relocalizations == 0
+    assert not {"relocalized", "resumed"}.intersection(e.kind for e in off.events)
+
+
 def test_a_run_without_a_kidnap_never_relocalizes():
     scenario = replace(
         get_scenario("relocalization"),

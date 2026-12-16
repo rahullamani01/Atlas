@@ -824,6 +824,8 @@ def simulate_relocalization(
     seed: int = 0,
     particles: int = 800,
     beams: int = 60,
+    *,
+    recovery_enabled: bool = True,
 ) -> RelocalizationTrace:
     """Run navigation, then recover from a mid-run pose jump.
 
@@ -831,7 +833,8 @@ def simulate_relocalization(
     monitor declares the filter lost, the robot rotates in place while a
     multi-hypothesis scan matcher accumulates evidence, and the winning pose
     seeds the filter again. The dynamic map is cleared because cells confirmed
-    in the old frame are not trustworthy.
+    in the old frame are not trustworthy. With recovery_enabled=False the
+    monitor still reports loss but the supervisor continues ordinary navigation.
     """
     world, grid, _, path = _plan(scenario)
     if scenario.kidnap_pose is not None:
@@ -909,6 +912,11 @@ def simulate_relocalization(
         skip_filter = False
         finish = False
 
+        lost = kidnapped and not (relocalizing or settle) and monitor.update(residual)
+        if lost:
+            detection_step = step
+            events.append(NavEvent(step, "lost", f"scan residual {residual:.2f} m"))
+
         if relocalizing:
             relocalizer.observe(
                 scan, dtheta=RELOCALIZE_SPEED * scenario.dt
@@ -922,17 +930,13 @@ def simulate_relocalization(
             command = Twist(0.0, RELOCALIZE_SPEED)
             settle_step += 1
             supervisor.advance_clock()
-        elif kidnapped and monitor.update(residual):
+        elif lost and recovery_enabled:
             relocalizer.search(scan)
             relocalizing = True
             relocalize_step = 0
-            detection_step = step
             command = Twist()
             skip_filter = True
             supervisor.advance_clock()
-            events.append(NavEvent(
-                step, "lost", f"scan residual {residual:.2f} m"
-            ))
         else:
             command = supervisor.step(pf.estimate(), scan, scenario.dt)
 
