@@ -138,6 +138,8 @@ class NavigationSupervisor:
     # ---- planning ----
 
     def _plan(self, pose: Pose) -> bool:
+        if not self.map.grid.is_free(self.goal_cell):
+            return False
         start = nearest_free_cell(
             self.map.grid, self.map.grid.world_to_cell(pose.x, pose.y)
         )

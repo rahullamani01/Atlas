@@ -1,0 +1,510 @@
+{
+  "scenario": {
+    "name": "relocalization",
+    "kind": "relocalization",
+    "world": "atlas.evaluation.scenarios.demo_world",
+    "prior_world": null,
+    "start": [
+      1.125,
+      1.125
+    ],
+    "goal": [
+      18.125,
+      18.125
+    ],
+    "goal_sequence": [],
+    "resolution": 0.25,
+    "inflation": 0.3,
+    "dt": 0.05,
+    "max_steps": 6000,
+    "controller": "pid",
+    "yaw_bias": 0.0,
+    "inject_step": null,
+    "inject_rect": null,
+    "kidnap_step": 200,
+    "kidnap_pose": [
+      2.125,
+      16.125,
+      0.0
+    ],
+    "coverage_target": 0.95,
+    "lidar_sigma": 0.02,
+    "wheel_scale_left": 0.99,
+    "wheel_scale_right": 1.01,
+    "loop_closure": true,
+    "map_repair": true
+  },
+  "particles": 800,
+  "beams": 60,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reacquisition_tolerance_m": 0.5,
+  "goal_tolerance_m": 0.1,
+  "results": [
+    {
+      "seed": 0,
+      "recovery": "disabled",
+      "metrics": {
+        "reached": 0.0,
+        "failed": 1.0,
+        "collisions": 0,
+        "duration": 61.35,
+        "final_error": 17.382818174381853,
+        "replans": 23,
+        "detected_cells": 1534,
+        "kidnapped": 1.0,
+        "relocalizations": 0,
+        "relocalized": 0.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": -1.0,
+        "error_at_kidnap": 10.531703894423398,
+        "post_kidnap_rms": 7.7930730889369375,
+        "post_recovery_rms": 0.0,
+        "post_recovery_heading_rms_deg": 0.0,
+        "filter_max": 14.802604028107345,
+        "filter_heading_rms_deg": 81.94758847991196
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.85 m"
+        }
+      ],
+      "first_within_tolerance_s": null,
+      "true_finish": false
+    },
+    {
+      "seed": 1,
+      "recovery": "disabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 71.2,
+        "final_error": 16.32659359014291,
+        "replans": 30,
+        "detected_cells": 2974,
+        "kidnapped": 1.0,
+        "relocalizations": 0,
+        "relocalized": 0.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": -1.0,
+        "error_at_kidnap": 10.5344765381286,
+        "post_kidnap_rms": 8.45404743438981,
+        "post_recovery_rms": 0.0,
+        "post_recovery_heading_rms_deg": 0.0,
+        "filter_max": 16.229054366898172,
+        "filter_heading_rms_deg": 82.97412830039035
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.85 m"
+        }
+      ],
+      "first_within_tolerance_s": null,
+      "true_finish": false
+    },
+    {
+      "seed": 2,
+      "recovery": "disabled",
+      "metrics": {
+        "reached": 0.0,
+        "failed": 1.0,
+        "collisions": 0,
+        "duration": 61.6,
+        "final_error": 17.603562967476368,
+        "replans": 21,
+        "detected_cells": 1661,
+        "kidnapped": 1.0,
+        "relocalizations": 0,
+        "relocalized": 0.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": -1.0,
+        "error_at_kidnap": 10.525501295130324,
+        "post_kidnap_rms": 7.8656875322045545,
+        "post_recovery_rms": 0.0,
+        "post_recovery_heading_rms_deg": 0.0,
+        "filter_max": 14.82932596646138,
+        "filter_heading_rms_deg": 81.80953010643152
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        }
+      ],
+      "first_within_tolerance_s": null,
+      "true_finish": false
+    },
+    {
+      "seed": 3,
+      "recovery": "disabled",
+      "metrics": {
+        "reached": 0.0,
+        "failed": 1.0,
+        "collisions": 0,
+        "duration": 61.45,
+        "final_error": 17.593186550135496,
+        "replans": 24,
+        "detected_cells": 1631,
+        "kidnapped": 1.0,
+        "relocalizations": 0,
+        "relocalized": 0.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": -1.0,
+        "error_at_kidnap": 10.536790231935177,
+        "post_kidnap_rms": 7.878846433662221,
+        "post_recovery_rms": 0.0,
+        "post_recovery_heading_rms_deg": 0.0,
+        "filter_max": 14.813917518578087,
+        "filter_heading_rms_deg": 81.85810632688279
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        }
+      ],
+      "first_within_tolerance_s": null,
+      "true_finish": false
+    },
+    {
+      "seed": 4,
+      "recovery": "disabled",
+      "metrics": {
+        "reached": 0.0,
+        "failed": 1.0,
+        "collisions": 0,
+        "duration": 37.050000000000004,
+        "final_error": 12.28343652567562,
+        "replans": 17,
+        "detected_cells": 1785,
+        "kidnapped": 1.0,
+        "relocalizations": 0,
+        "relocalized": 0.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": -1.0,
+        "error_at_kidnap": 10.523454922815194,
+        "post_kidnap_rms": 5.875175107537143,
+        "post_recovery_rms": 0.0,
+        "post_recovery_heading_rms_deg": 0.0,
+        "filter_max": 10.496944994342151,
+        "filter_heading_rms_deg": 91.88174897188841
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        }
+      ],
+      "first_within_tolerance_s": null,
+      "true_finish": false
+    },
+    {
+      "seed": 0,
+      "recovery": "enabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 47.35,
+        "final_error": 0.0641825646597524,
+        "replans": 3,
+        "detected_cells": 0,
+        "kidnapped": 1.0,
+        "relocalizations": 1,
+        "relocalized": 1.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": 2.35,
+        "error_at_kidnap": 10.531703894423398,
+        "post_kidnap_rms": 2.5932447556876874,
+        "post_recovery_rms": 0.09229431895109154,
+        "post_recovery_heading_rms_deg": 0.4780095984916771,
+        "filter_max": 10.50554292136967,
+        "filter_heading_rms_deg": 14.235922716815805
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.85 m"
+        },
+        {
+          "step": 247,
+          "kind": "relocalized",
+          "detail": "hypothesis residual 0.033 m"
+        },
+        {
+          "step": 257,
+          "kind": "resumed",
+          "detail": "detection and driving restarted"
+        }
+      ],
+      "first_within_tolerance_s": 2.35,
+      "true_finish": true
+    },
+    {
+      "seed": 1,
+      "recovery": "enabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 47.400000000000006,
+        "final_error": 0.05965866308539822,
+        "replans": 2,
+        "detected_cells": 0,
+        "kidnapped": 1.0,
+        "relocalizations": 1,
+        "relocalized": 1.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": 2.35,
+        "error_at_kidnap": 10.5344765381286,
+        "post_kidnap_rms": 2.5914430079729263,
+        "post_recovery_rms": 0.09134186505930658,
+        "post_recovery_heading_rms_deg": 0.6300651648666913,
+        "filter_max": 10.507546481933229,
+        "filter_heading_rms_deg": 14.20475991044466
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.85 m"
+        },
+        {
+          "step": 247,
+          "kind": "relocalized",
+          "detail": "hypothesis residual 0.032 m"
+        },
+        {
+          "step": 257,
+          "kind": "resumed",
+          "detail": "detection and driving restarted"
+        }
+      ],
+      "first_within_tolerance_s": 2.35,
+      "true_finish": true
+    },
+    {
+      "seed": 2,
+      "recovery": "enabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 47.400000000000006,
+        "final_error": 0.06598826646662116,
+        "replans": 3,
+        "detected_cells": 0,
+        "kidnapped": 1.0,
+        "relocalizations": 1,
+        "relocalized": 1.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": 2.35,
+        "error_at_kidnap": 10.525501295130324,
+        "post_kidnap_rms": 2.5898810691164886,
+        "post_recovery_rms": 0.0922237946628057,
+        "post_recovery_heading_rms_deg": 0.6331148048854474,
+        "filter_max": 10.49848463453541,
+        "filter_heading_rms_deg": 14.26863033929065
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        },
+        {
+          "step": 247,
+          "kind": "relocalized",
+          "detail": "hypothesis residual 0.038 m"
+        },
+        {
+          "step": 257,
+          "kind": "resumed",
+          "detail": "detection and driving restarted"
+        }
+      ],
+      "first_within_tolerance_s": 2.35,
+      "true_finish": true
+    },
+    {
+      "seed": 3,
+      "recovery": "enabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 47.5,
+        "final_error": 0.060965059206703115,
+        "replans": 3,
+        "detected_cells": 0,
+        "kidnapped": 1.0,
+        "relocalizations": 1,
+        "relocalized": 1.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": 2.35,
+        "error_at_kidnap": 10.536790231935177,
+        "post_kidnap_rms": 2.5898201895544175,
+        "post_recovery_rms": 0.09202823748829969,
+        "post_recovery_heading_rms_deg": 0.638392215258122,
+        "filter_max": 10.51004361090186,
+        "filter_heading_rms_deg": 14.272989797666181
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        },
+        {
+          "step": 247,
+          "kind": "relocalized",
+          "detail": "hypothesis residual 0.031 m"
+        },
+        {
+          "step": 257,
+          "kind": "resumed",
+          "detail": "detection and driving restarted"
+        }
+      ],
+      "first_within_tolerance_s": 2.35,
+      "true_finish": true
+    },
+    {
+      "seed": 4,
+      "recovery": "enabled",
+      "metrics": {
+        "reached": 1.0,
+        "failed": 0.0,
+        "collisions": 0,
+        "duration": 47.35,
+        "final_error": 0.0661746612898481,
+        "replans": 2,
+        "detected_cells": 0,
+        "kidnapped": 1.0,
+        "relocalizations": 1,
+        "relocalized": 1.0,
+        "detection_latency": 0.35000000000000003,
+        "recovery_time": 2.35,
+        "error_at_kidnap": 10.523454922815194,
+        "post_kidnap_rms": 2.5907963311905995,
+        "post_recovery_rms": 0.09082395349415129,
+        "post_recovery_heading_rms_deg": 0.6315319004814965,
+        "filter_max": 10.496944994342151,
+        "filter_heading_rms_deg": 14.441322121572332
+      },
+      "events": [
+        {
+          "step": 200,
+          "kind": "kidnap",
+          "detail": "teleported to (2.12, 16.12)"
+        },
+        {
+          "step": 207,
+          "kind": "lost",
+          "detail": "scan residual 0.86 m"
+        },
+        {
+          "step": 247,
+          "kind": "relocalized",
+          "detail": "hypothesis residual 0.035 m"
+        },
+        {
+          "step": 257,
+          "kind": "resumed",
+          "detail": "detection and driving restarted"
+        }
+      ],
+      "first_within_tolerance_s": 2.35,
+      "true_finish": true
+    }
+  ],
+  "summary": {
+    "disabled": {
+      "detections": 5,
+      "reacquisitions": 0,
+      "reported_arrivals": 1,
+      "true_finishes": 0,
+      "collisions": 0,
+      "final_goal_distance_m": {
+        "count": 5,
+        "mean": 16.23791956156245,
+        "std": 2.2725713696454735,
+        "minimum": 12.28343652567562,
+        "maximum": 17.603562967476368
+      }
+    },
+    "enabled": {
+      "detections": 5,
+      "reacquisitions": 5,
+      "reported_arrivals": 5,
+      "true_finishes": 5,
+      "collisions": 0,
+      "final_goal_distance_m": {
+        "count": 5,
+        "mean": 0.0633938429416646,
+        "std": 0.0029553605977484807,
+        "minimum": 0.05965866308539822,
+        "maximum": 0.0661746612898481
+      }
+    }
+  }
+}

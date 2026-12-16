@@ -89,6 +89,15 @@ def test_goal_cell_must_be_free():
         NavigationSupervisor(grid, blocked)
 
 
+def test_replan_handles_goal_newly_blocked_in_live_map():
+    grid, goal, robot = planned_setup()
+    supervisor = NavigationSupervisor(grid, goal)
+    assert supervisor.plan(robot.pose)
+    supervisor.map.grid.set_blocked(goal)
+    assert not supervisor.replan(robot.pose)
+    assert supervisor.events[-1].kind == "no_path"
+
+
 # ---- closed-loop recovery ----
 
 def test_detection_replans_and_reaches_the_goal():

@@ -6,14 +6,14 @@
 **Purpose:** a shareable strategy for turning ATLAS into a flagship project.
 
 Status of this document: adopted 18 November 2026. Workstream A (verification
-and reliability) is complete; Workstream B is in progress. Update
+and reliability) and the initial Workstream B evaluation series are complete. Update
 the status column when a workstream starts or lands, and keep the measured
 claims in this file in sync with `README.md` and `docs/handoff.md`.
 
 | Workstream | Scope | Status |
 |---|---|---|
 | A | Verification and engineering reliability | complete (19 Nov 2026) |
-| B | Scientific evaluation and benchmark quality | in progress |
+| B | Scientific evaluation and benchmark quality | initial series complete (Phase 30); further studies optional |
 | C | ATLAS research dashboard | planned |
 | D | Mathematical and technical depth | ongoing (mathematics.md) |
 | E | Limitations and future research | planned |
@@ -859,6 +859,50 @@ does not isolate any one geometric cause or establish a general failure rate.
 ```bash
 python scripts/map_transfer_study.py run --seeds 0 1 2 3 4 --output experiments/studies/map_transfer.json
 MPLBACKEND=Agg python scripts/map_transfer_study.py plot experiments/studies/map_transfer.json --output experiments/plots/map_transfer.png
+```
+
+### Phase 30 — Recovery after a pose jump
+
+At step 200 (10.0 s) in the Phase 9 `relocalization` scenario, move the robot
+to `(2.125, 16.125, 0)` without informing odometry or the filter. Both arms
+use the same map, seeds 0–4, 800 particles, 60 returns and post-jump residual
+monitor. Only the response to its alert changes: either rotate, globally
+match scans, reseed the filter and resume, or continue ordinary navigation
+with the existing filter. Obstacle detection and ordinary replanning remain
+active in both. The jump event, position error at the jump and alert step
+matched within all five pairs.
+
+| Outcome | Alert only | Global relocalization |
+|---|---:|---:|
+| Loss detected | 5/5 at 0.35 s | 5/5 at 0.35 s |
+| True position error first below 0.50 m after jump | 0/5 | 5/5 at 2.35 s |
+| Reported arrivals | 1/5 | 5/5 |
+| Collision-free true finishes within 0.10 m | 0/5 | 5/5 |
+| Collisions | 0 | 0 |
+| Mean final true distance to goal | 16.238 m | 0.063 m |
+
+Times are measured from the jump using control-step indices. Reacquisition is
+scored from the recorded post-step position error in both arms; a missing
+crossing is `null` in `first_within_tolerance_s`. Legacy metric fields use
+−1 for missing event times and 0 for an empty post-recovery RMS window.
+With recovery disabled, four drives stopped in the supervisor's failed state.
+Seed 1 reported arrival 16.327 m from the goal. An initial disabled run
+exposed a blocked-goal exception: live obstacle updates can invalidate the
+goal after initial planning. The supervisor now treats this as no route and
+uses its existing retry/failure behavior. The enabled controls reproduce
+Phase 9's reported detection and recovery times.
+
+This isolates the recovery procedure as a whole on one simulated displacement;
+it does not isolate scan matching from reseeding, test false alerts before
+the jump (the benchmark gates the monitor), or show general recovery rates.
+With these controls and Phase 29's transfer test recorded, the initial
+evaluation series closes here. Next: define the dashboard's saved-run format.
+
+[All ten drives, metrics, event times and settings](../experiments/studies/recovery_ablation.json):
+
+```bash
+python scripts/recovery_ablation_study.py run --seeds 0 1 2 3 4 --output experiments/studies/recovery_ablation.json
+MPLBACKEND=Agg python scripts/recovery_ablation_study.py plot experiments/studies/recovery_ablation.json --output experiments/plots/recovery_ablation.png
 ```
 
 ### 5.1 Controlled comparisons
