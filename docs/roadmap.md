@@ -14,7 +14,7 @@ claims in this file in sync with `README.md` and `docs/handoff.md`.
 |---|---|---|
 | A | Verification and engineering reliability | complete (19 Nov 2026) |
 | B | Scientific evaluation and benchmark quality | initial series complete (Phase 30); further studies optional |
-| C | ATLAS research dashboard | planned |
+| C | ATLAS research dashboard | in progress: saved-run format complete |
 | D | Mathematical and technical depth | ongoing (mathematics.md) |
 | E | Limitations and future research | planned |
 | F | Professional project communication | planned |
@@ -989,6 +989,15 @@ settings controlled.
 ---
 
 ## 6. Workstream C — ATLAS Research Dashboard
+
+### Phase 31 — Saved-run data interface
+
+The [version 1 contract](saved-run-v1.md) and two self-contained example files
+are complete. Each records simulation state, plan, selected LiDAR observations,
+terminal event and benchmark metrics. The standard-library inspector loaded
+both with site packages disabled. All 1,919 samples matched the corresponding
+Phase 28 traces on their shared fields. Next: consume these files in the
+Phase 32 replay view; dynamic events will require a documented format extension.
 
 ### Objective
 

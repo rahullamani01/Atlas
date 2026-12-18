@@ -370,6 +370,7 @@ def _drive_localization(
     reverse_plan: bool = False,
     initial_heading: float | None = None,
     trace: list[dict] | None = None,
+    trace_observations: bool = False,
 ) -> tuple[
     LocalizationMetrics,
     DifferentialDriveRobot,
@@ -481,6 +482,10 @@ def _drive_localization(
                 "clearance_m": world.body_clearance(pose.x, pose.y, robot.body_radius),
                 "stop_reason": reason,
             })
+            if trace_observations:
+                trace[-1]["lidar_hits"] = [
+                    (float(scan.angles[i]), float(scan.ranges[i])) for i in pf._selected_hits(scan)
+                ]
 
         if not ok or follower.goal_reached:
             break
@@ -509,6 +514,7 @@ def run_localization(
     reverse_plan: bool = False,
     initial_heading: float | None = None,
     trace: list[dict] | None = None,
+    trace_observations: bool = False,
 ) -> ScenarioResult:
     """Drive on the filter estimate. Optionally report elapsed simulation time
     and the final truth-to-goal distance, including drives that end early.
@@ -517,10 +523,14 @@ def run_localization(
     initial_heading overrides the path-derived starting yaw in radians.
     If supplied, trace receives one row per attempted step, including its
     command, nearest pre-command waypoint and post-step poses and clearance.
+    trace_observations adds the body-frame bearing and range of each selected hit.
     """
+    if trace_observations and trace is None:
+        raise ValueError("trace_observations requires a trace list")
     metrics, robot, path, steps, _ = _drive_localization(
         scenario, seed, particles, beams, beam_selection, likelihood_scale,
         capture=False, reverse_plan=reverse_plan, initial_heading=initial_heading, trace=trace,
+        trace_observations=trace_observations,
     )
     values = metrics.as_dict()
     if include_drive_metrics:
