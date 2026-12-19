@@ -39,9 +39,14 @@ project in Python (motion model, planning, control, sensing, localization).
 | 29 | Transfer of return-plan outcomes to a reflected obstacle layout | complete |
 | 30 | Global relocalization enabled vs alert-only after a pose jump | complete |
 | 31 | Versioned saved-run format and two dashboard examples | complete |
+| 32 | Offline replay dashboard with a recorded navigation replan | complete |
 
-Inspect a matched collision and true finish without running the simulator:
-[saved-run format, examples and commands](docs/saved-run-v1.md).
+**Replay a drive:** Run `PYTHONPATH=src python3 scripts/build_replay_dashboard.py`
+and open `experiments/plots/atlas-replay.html` in a browser. The file works
+offline. Choose **Integrated navigation · obstacle replan** and jump to
+**4.05 s · replan**. Step back one frame to compare the route before the
+obstacle appeared. The other recordings show a collision and a true finish.
+See the [saved-run contract and reproduction commands](docs/saved-run-v1.md).
 
 After the same unobserved pose jump, all five seeds detected loss in 0.35 s.
 With global relocalization enabled, all five reached the true goal tolerance;

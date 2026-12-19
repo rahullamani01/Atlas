@@ -64,3 +64,27 @@ python scripts/export_saved_runs.py --output-dir experiments/runs
   benchmark compatibility. Position errors and `true_goal_distance` are in
   metres. `reached` is the controller report (0 or 1). To score a true finish,
   require zero `collisions` and `true_goal_distance <= config.goal_tolerance_m`.
+
+## Version 2: integrated-navigation replay
+
+The [seed 0 recording](../experiments/runs/integrated-seed0.json) extends
+the timeline with intermediate supervisor events. Their timestamps identify
+the end of the step in which they occurred; several may share a frame.
+`failed` is also a terminal event. `metrics` contains the integrated
+benchmark scores plus `true_goal_distance`; `config` identifies the scenario,
+seed, time step, particle count, beam budget and goal tolerance.
+
+`plan` is the initial route from the estimated start cell. A sample's optional
+`new_plan` replaces it **on that frame** and persists until the next change;
+the waypoint index refers to the active route. An optional `added_obstacle`
+rectangle likewise persists from its frame forward. `scan_pose` is the
+pre-motion estimated pose used to project the selected hits: this runner
+scans before moving, while `estimated_pose` is still the post-update estimate.
+
+At 4.05 s the supervisor detects 30 cells and switches to a 98-waypoint
+route. In the viewer the prior route is grey, the active one purple.
+To reproduce the recording from the Atlas environment:
+
+```bash
+python scripts/export_replan_run.py experiments/runs/integrated-seed0.json
+```

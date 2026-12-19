@@ -1,9 +1,10 @@
 # Handoff — Project ATLAS
 
-**Date:** 18 December 2026
-**Latest work:** Phase 31 — [saved-run format and fixtures](saved-run-v1.md)
-**Verification:** 342 tests passed (`MPLBACKEND=Agg python -m pytest -q`, Python 3.14.4);
-pre-phase baseline 341 passed.
+**Date:** 19 December 2026
+**Latest work:** Phase 32 — [offline navigation replay](../README.md#status)
+**Verification:** The integrated recording reproduced byte-for-byte. Browser
+checks covered playback, scrubbing, the collision and arrival, and the change
+from the initial plan to the recorded route at 4.05 s.
 **Repository:** https://github.com/rahullamani01/Atlas
 
 ---
@@ -44,6 +45,7 @@ pre-phase baseline 341 passed.
 | 29 | Paired return plans, headings and calibrations on two maps | complete |
 | 30 | Detection, reacquisition and true finishes with and without global relocalization | complete |
 | 31 | Self-contained localization exports and simulation-independent inspection | complete |
+| 32 | Offline dashboard and recorded integrated-navigation replan | complete |
 
 Phase 14's five-seed measurements, settings, limitations and reproduction
 commands are in [the roadmap](roadmap.md#phase-14--wheel-calibration-error).

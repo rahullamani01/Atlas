@@ -996,8 +996,15 @@ The [version 1 contract](saved-run-v1.md) and two self-contained example files
 are complete. Each records simulation state, plan, selected LiDAR observations,
 terminal event and benchmark metrics. The standard-library inspector loaded
 both with site packages disabled. All 1,919 samples matched the corresponding
-Phase 28 traces on their shared fields. Next: consume these files in the
-Phase 32 replay view; dynamic events will require a documented format extension.
+Phase 28 traces on their shared fields.
+
+### Phase 32 — Recorded navigation replay
+
+The [offline replay dashboard](../README.md#status) plays both Phase 31 runs
+and an integrated run with a recorded obstacle insertion and replan. The
+[version 2 extension](saved-run-v1.md#version-2-integrated-navigation-replay)
+records the replacement route and scan pose so the viewer can show exactly
+what changed, including when seeking backwards.
 
 ### Objective
 
