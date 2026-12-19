@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · Navigation replay</title><style>/* ATLAS_STYLE */</style></head>
+<body><header><strong>ATLAS</strong><span> / &nbsp; Research dashboard</span></header>
+<main><p class="eyebrow">NAVIGATION LAB &nbsp; / &nbsp; RECORDED TELEMETRY</p>
+<h1>Navigation replay</h1><p class="intro">Inspect what the robot believed, where it actually went, and how the drive ended.</p>
+<div class="toolbar"><label>Recording <select id="recording"></select></label>
+<label>Jump to event <select id="event"></select></label></div>
+<div class="workspace"><section><h2>World view <small>metres · +y up</small></h2>
+<svg id="map" role="img" aria-label="Replay map, poses, plan and sensor observations" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="legend">
+<label><input type="checkbox" id="truth" checked>True pose</label>
+<label><input type="checkbox" id="estimate" checked>Estimate</label>
+<label><input type="checkbox" id="plan" checked>Plan</label>
+<label><input type="checkbox" id="hits" checked>LiDAR (estimated frame)</label></div>
+</section><aside><section><h2>Current frame</h2><p id="eventText" class="notice"></p>
+<dl id="state"></dl></section><section><h2>Run outcome <small>final metrics</small></h2>
+<p id="outcome" class="badge"></p><dl id="metrics"></dl></section></aside></div>
+<section class="transport"><label for="seek">Timeline</label><output id="clock" for="seek"></output>
+<input id="seek" type="range" min="0" value="0" step="1">
+<div class="buttons"><button id="play">Play</button><button id="reset">Reset</button>
+<button id="back">Previous frame</button><button id="forward">Next frame</button>
+<label>Speed <select id="speed"><option>1</option><option>2</option><option>4</option></select> ×</label></div>
+</section></main>
+<script id="recordings" type="application/json">/* ATLAS_RECORDINGS */</script>
+<script>/* ATLAS_SCRIPT */</script></body></html>

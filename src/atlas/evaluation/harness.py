@@ -714,6 +714,8 @@ def simulate_integrated(
     seed: int = 0,
     particles: int = 800,
     beams: int = 60,
+    *,
+    replay_frames: list[dict] | None = None,
 ) -> IntegratedTrace:
     """Run localization, detection, planning and control as one loop.
 
@@ -758,7 +760,20 @@ def simulate_integrated(
 
         estimate = pf.estimate()
         scan = lidar.scan(world, robot.pose)
+        previous_plan = supervisor.path
         command = supervisor.step(estimate, scan, scenario.dt)
+        if replay_frames is not None:
+            waypoint = supervisor.follower._nearest_index(estimate, supervisor.path)
+            frame = {
+                "time_s": (step + 1) * scenario.dt, "waypoint_index": waypoint,
+                "waypoint_xy": supervisor.path[waypoint], "command_vw": (command.v, command.w),
+                "scan_pose": (estimate.x, estimate.y, estimate.theta),
+                "lidar_hits": [(float(scan.angles[i]), float(scan.ranges[i])) for i in pf._selected_hits(scan)],
+            }
+            if step == 0:
+                frame["initial_plan"] = previous_plan
+            if previous_plan is not supervisor.path:
+                frame["new_plan"] = supervisor.path
         detected_counts.append(len(supervisor.detected_cells))
         ok = sim.step(command.v, command.w)
         executed += 1
@@ -771,6 +786,11 @@ def simulate_integrated(
         pf.update(scan)
 
         estimate = pf.estimate()
+        if replay_frames is not None:
+            frame.update(true_pose=(robot.pose.x, robot.pose.y, robot.pose.theta),
+                         estimated_pose=(estimate.x, estimate.y, estimate.theta),
+                         clearance_m=world.body_clearance(robot.pose.x, robot.pose.y, robot.body_radius))
+            replay_frames.append(frame)
         odometry_errors.append(math.hypot(
             odometry.pose.x - robot.pose.x,
             odometry.pose.y - robot.pose.y,

@@ -1,0 +1,16 @@
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#101923;color:#e5edf1;--line:#344556;--mint:#67ded2;--amber:#ffbd68}
+*{box-sizing:border-box}body{margin:0}header{padding:1rem max(4vw,1rem);border-bottom:1px solid var(--line);color:#9eb2c0}
+header strong{letter-spacing:.22em;color:var(--mint)}main{max-width:1120px;margin:auto;padding:2rem 1.2rem 3rem}
+.eyebrow,small{font:600 .74rem/1.5 ui-monospace,monospace;letter-spacing:.08em;color:#a6bbca}
+.eyebrow{color:var(--mint);margin:0}h1{font-size:clamp(2rem,4vw,3rem);margin:.2rem 0}.intro{color:#bdccd5;margin:.2rem 0 1.4rem}
+.toolbar,.buttons,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+label{font-size:.88rem}select,button{color:inherit;background:#253443;border:1px solid #536575;border-radius:.4rem;padding:.5rem;font:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}input{accent-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:1rem;margin:1rem 0}
+section{background:#182531;border:1px solid var(--line);border-radius:.7rem;padding:1rem}h2{font-size:1.1rem;margin:0 0 .6rem}small{float:right}
+aside section+section{margin-top:1rem}#map{width:100%;height:clamp(300px,47vh,490px);background:#111c27;border-radius:.4rem}
+.legend{font-size:.82rem;margin-top:.5rem}.legend label:nth-child(1){color:var(--mint)}.legend label:nth-child(2){color:var(--amber)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .7rem}dt{color:#aebfc9}dd{margin:0;text-align:right;font: .86rem/1.6 ui-monospace,monospace}
+.notice,.badge{padding:.45rem .65rem;border-left:3px solid var(--mint);background:#213440;font-size:.9rem}
+.transport output{float:right;font-family:ui-monospace,monospace}#seek{width:100%;margin:.8rem 0 1rem}#play{background:var(--mint);color:#10212a;font-weight:700;min-width:5rem}
+@media(max-width:730px){.workspace{grid-template-columns:1fr}.toolbar label{display:grid}.toolbar select{max-width:85vw}main{padding-top:1rem}small{float:none;margin-left:.5rem}}
